@@ -79,7 +79,7 @@ export default function Login() {
                 
 
                 <p>No account? <Link to="/register">Register</Link></p>
-                <button onClick={handleDemoSubmit}>Use Demo Instead?</button>
+                <button type="button" onClick={handleDemoSubmit}>Use Demo Instead?</button>
 
                 {error && <p role="alert">{error}</p>}
             </form>

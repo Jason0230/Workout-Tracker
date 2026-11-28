@@ -170,7 +170,7 @@ const loginUser = asyncHandler(async (req, res) => {
         throw new Error("All fields are Mandatory");
     }
 
-    const user = await prisma.user.findFirst({ where: {email} });
+    const user = await prisma.user.findFirst({ where: { email } });
 
     if (!user) {
         res.status(401);
@@ -328,13 +328,12 @@ const getMe = asyncHandler(async (req, res) => {
 //@route POST /api/user/demo
 //@access public
 const demoUserLogin = asyncHandler(async (req, res) => {
-
     // Delete Demo users that are 1 day old
     const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
     await prisma.user.deleteMany({
         where: {
-        email: { endsWith: "@demo.local" },
-        createdAt: { lt: oneDayAgo },
+            email: { endsWith: "@demo.local" },
+            createdAt: { lt: oneDayAgo },
         },
     }); 
 

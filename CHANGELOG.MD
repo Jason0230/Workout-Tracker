@@ -12,7 +12,9 @@
 
 
 ### Added / Fixed
-- Fixed Failure to login after refresh token expires
+- Fixed Not being able to add Demo Users due to model issues
+- Added being redirected to workout log page, when already logged in
+
 
 ## [v1.0.0] - 2026-11-27
 - Initial production release on Vercel and Railway

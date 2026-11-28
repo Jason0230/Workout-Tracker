@@ -8,6 +8,8 @@ const cors = require("cors");
 
 const port = process.env.PORT;
 
+console.log(process.env);
+
 app.use(cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
