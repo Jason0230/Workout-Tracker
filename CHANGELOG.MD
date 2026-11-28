@@ -9,12 +9,11 @@
 - [ ] Add rest timer between sets
 - [ ] Add workout history charts
 
-
-
 ### Added / Fixed
-- Fixed Not being able to add Demo Users due to model issues
-- Added being redirected to workout log page, when already logged in
-
 
 ## [v1.0.0] - 2026-11-27
 - Initial production release on Vercel and Railway
+
+## [v1.0.1] - 2026-11-27
+- Fixed Not being able to add Demo Users due to model issues
+- Added being redirected to workout log page, when already logged in
