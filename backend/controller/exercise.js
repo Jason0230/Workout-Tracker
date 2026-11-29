@@ -1,17 +1,41 @@
 const asyncHandler = require("express-async-handler");
 const { prisma } = require("../config/dbConnection");
 
+
+// json to include muscle groups on json return
+const includeMuscleGroups = {
+    muscleGroups: {
+        include: {
+            muscleGroup: true,
+        },
+    },
+};
+
 //@desc Gets all Exercises in api
+//@query Supports optional ?muscleGroupId=1&primaryOnly=true)
 //@route GET /api/exercise
 //@access private
 const getExercises = asyncHandler(async (req, res) => {
+    const { muscleGroupId, primaryOnly } = req.query;
+
     const exercises = await prisma.exercise.findMany( {
         where: {
             OR: [
             { userId: null },
-            { userId: req.user.id },
-            ],
+            { userId: req.user.id },],
+
+            ...( muscleGroupId && 
+                { muscleGroup: {
+                    some: {
+                        muscleGroupId: Number(muscleGroupId),
+                        ...(primaryOnly == "true" && { isPrimary: true })
+                    }
+                    
+                    }  
+                }
+            )
         },
+        include: includeMuscleGroups,
         orderBy: { name: "asc" },
     } );
 
@@ -22,20 +46,28 @@ const getExercises = asyncHandler(async (req, res) => {
 //@route POST /api/exercise
 //@access private
 //@param {string} name - Name of new Exercise
-//@param {string} category - Category for new Exercise
+//@param { [{isPrimary: Boolean, muscleGroup: Int}] } muscleGroups - Muscle Group for new Exercise
 const createExercise = asyncHandler(async (req, res) => {
-    const { name, category } = req.body;
+    const { name, muscleGroups } = req.body;
 
-    if (!name || ! category) {
+    if (!name || !Array.isArray(muscleGroups) || muscleGroups.length === 0) {
         res.status(400);
-        throw new Error("All Fields are mandatory")
+        throw new Error("Name and at Least One Muscle Group is required");
     }
 
     try {
         const exercise = await prisma.exercise.create({
             data: {
-                name, category, userId: req.user.id
-            }
+                name,
+                userId: req.user.id,
+                muscleGroups: {
+                    create: muscleGroups.map((mg) => ({
+                        muscleGroupId: Number(mg.muscleGroupId),
+                        isPrimary: Boolean(mg.isPrimary),
+                    }))
+                }
+            },
+            include: includeMuscleGroups,
         })
 
         res.status(201).json(exercise);
@@ -56,13 +88,14 @@ const createExercise = asyncHandler(async (req, res) => {
 //@access private
 const getExercise = asyncHandler(async (req, res) => {
 
-    const exercise = await prisma.exercise.findUnique({
+    const exercise = await prisma.exercise.findFirst({
         where: { 
             id: Number(req.params.id),
             OR: [ 
-                { userId: Number(req.params.id) },
+                { userId: Number(req.user.id) },
                 { userId: null }]
-        }
+        },
+        include: includeMuscleGroups,
     });
 
     if (!exercise) {
@@ -77,9 +110,9 @@ const getExercise = asyncHandler(async (req, res) => {
 //@route PUT /api/exercise/:id
 //@access private
 //@param {string} name - New Name of new Exercise
-//@param {string} category - New category for new Exercise
+//@param { [{isPrimary: Boolean, muscleGroup: Int}] } muscleGroups - Muscle Group for new Exercise
 const updateExercise = asyncHandler(async (req, res) => {
-    const exercise = await prisma.exercise.findUnique({ 
+    const exercise = await prisma.exercise.findFirst({ 
         where: {
             id: Number(req.params.id),
             userId: req.user.id         // can only edit own exercises
@@ -90,20 +123,31 @@ const updateExercise = asyncHandler(async (req, res) => {
         throw new Error("Exercise not Found");
     }
 
-    const {name, category} = req.body;
+    const {name, muscleGroups} = req.body;
 
-    if (!name || !category) {
+    if (!name || !Array.isArray(muscleGroups) || muscleGroups.length === 0) {
         res.status(400);
-        throw new Error("All Fields are mandatory");
+        throw new Error("Name and at Least One Muscle Group is required");
     }
     const updatedExercise = await prisma.exercise.update(
         {
             where: { 
                 id: Number(req.params.id),
-                userId: req.user.id 
+                userId: req.user.id,
             },
 
-            data: { name, category }
+            data: { 
+                name,
+                muscleGroups: {
+                    deleteMany: {}, // clears old links
+
+                    create: muscleGroups.map((mg) => ({
+                        muscleGroupId: Number(mg.muscleGroupId),
+                        isPrimary: Boolean(mg.isPrimary),
+                    })),
+                }
+            },
+            include: includeMuscleGroups
         }
     );
 
@@ -114,9 +158,10 @@ const updateExercise = asyncHandler(async (req, res) => {
 //@route DELETE /api/exercise/:id
 //@access private
 const deleteExercise = asyncHandler(async (req, res) => {
-    const exercise = await prisma.exercise.findUnique({
+    const exercise = await prisma.exercise.findFirst({
         where: {
-            id: Number(req.params.id)
+            id: Number(req.params.id),
+            userId: req.user.id,
         }
     });
 
