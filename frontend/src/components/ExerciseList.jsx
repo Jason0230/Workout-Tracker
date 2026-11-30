@@ -64,6 +64,10 @@ export default function ExerciseList({ onSubmit }) {
         return matchesSearch && matchesCustom && matchesMuscle;
     });
 
+    // check if the selected id is visible, if not unselect it
+    const isSelectionVisible = filteredExercises.some((ex) => ex.id === selectedId);
+    const activeSelectedId = isSelectionVisible ? selectedId : null;
+
     return (
         <div className="exerciseList">  
             {/* Contains Filters */}
@@ -106,33 +110,46 @@ export default function ExerciseList({ onSubmit }) {
                     </select>
                 </div>
                 
+                <div className="checkboxContainer">
+                    {/* Primary Only */}
+                    <label>
+                        <input
+                            type="checkbox"
+                            className="checkbox"
+                            checked={primaryOnly}
+                            disabled={!selectedMuscleId}
+                            onChange={(e) => setPrimaryOnly(e.target.checked)}
+                        />
+                        Primary only
+                    </label>
+                    
+                    {/* Custom exercises toggle */}
+                    <label>
+                        <input
+                            type="checkbox"
+                            className="checkbox"
+                            checked={customOnly}
+                            onChange={(e) => setCustomOnly(e.target.checked)}
+                        />
+                        Created Exercises
+                    </label>
 
-                {/* Primary Only */}
-                <label>
-                    <input
-                        type="checkbox"
-                        className="checkbox"
-                        checked={primaryOnly}
-                        disabled={!selectedMuscleId}
-                        onChange={(e) => setPrimaryOnly(e.target.checked)}
-                    />
-                    Primary only
-                </label>
-                
-                {/* Custom exercises toggle */}
-                <label>
-                    <input
-                        type="checkbox"
-                        className="checkbox"
-                        checked={customOnly}
-                        onChange={(e) => setCustomOnly(e.target.checked)}
-                    />
-                    My exercises
-                </label>
+                </div>
             </div>
+
 
             {/* Contains Exercises based on the filters */}
             <div className="exerciseListBody">
+
+                {filteredExercises.length == 0 ?
+                
+                <div className="emptyState">
+                    <p>No exercises found</p>
+                    <span>Try adjusting your search or filters.</span>
+                </div> 
+
+                :
+
                 <ul>
                     {
                         filteredExercises.map((ex) => (
@@ -145,6 +162,9 @@ export default function ExerciseList({ onSubmit }) {
                         ))
                     }
                 </ul>
+                }
+
+                
             </div>
 
             <div className="exerciseListFooter">
@@ -152,9 +172,9 @@ export default function ExerciseList({ onSubmit }) {
                 <button
                     className="submitButton"
                     type="button"
-                    disabled={!selectedId}
+                    disabled={!activeSelectedId}
                     onClick={() => {
-                        onSubmit?.(selectedId);
+                        onSubmit?.(activeSelectedId);
                         setSelectedId(null);
                     }}
                 >
