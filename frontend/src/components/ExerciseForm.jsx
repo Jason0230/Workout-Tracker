@@ -1,99 +1,205 @@
 
-// Separate form components
-// Since it uses dropdown select instead of regular text input
-// with special create new exercise
+import { useState, useEffect } from "react";
+import { getMuscleGroups } from "../api/muscleGroup";
+import { createExercise, updateExercise } from "../api/exercise";
 
-import { useState } from "react";
-import { createExercise } from "../api/exercise";
+// Form for creating/editing an Exercise 
+// initialExercise is for Editing
 
-import Form from "./Form"; 
-import Modal from "./Modal";
-
-const addNewExerciseText = "-- Add New Exercise --";
-
-/* Form component to add information for new exercise */
-export default function ExerciseForm( { onSuccessfulSubmit, availableExercises, onExerciseCreated, initialExerciseId} ) {
-    const [exerciseId, setExerciseId] = useState(String(initialExerciseId));
-    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-    const [createError, setCreateError] = useState("");
-
-    const handleCreateExercise = async (name, category) => {
-
-        try {
-            const created = await createExercise({ name, category }); // POST /api/exercise
-            onExerciseCreated(created);           // adds `created` to availableExercises in parent
-            setExerciseId(String(created.id));    // auto-selects it in the dropdown
-            setIsCreateModalOpen(false);          // closes the popup
-            return true;
+/* 
+    exercise = {
+        name: "name",
+        muscleGroups: [
+        {
+            muscleGroupId: Int,
+            isPrimary: Bool
         }
-        catch (err) {
-            setCreateError(err.message);
-            return false;
-        }
+        ]
+    }
+*/
+export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
+    // list of muscle groups from database
+    const [muscleGroups, setMuscleGroups] = useState([]);
 
-    }; 
+    // Name of new/edited exercise
+    const [name, setName] = useState(initialExercise?.name ?? "");
+    // ids of muscle groups that are primary 
+    const [primaryIds, setPrimaryIds] = useState(
+        initialExercise?.muscleGroups
+        ?.filter((mg) => (mg.isPrimary))
+        .map((mg) => String(mg.muscleGroupId))
+        ?? [""]); //require one primary muscle group
 
-    const handleSelectChange = (e) => {
-        if (e.target.value == "__ADD_NEW__") {
-            setCreateError("");
-            setIsCreateModalOpen(true);
+    const [secondaryIds, setSecondaryIds] = useState(
+        initialExercise?.muscleGroups
+        ?.filter((mg) => (!mg.isPrimary))
+        .map((mg) => String(mg.muscleGroupId))
+        ?? []
+    );
+
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+
+    // load muscleGroups from api
+    useEffect(() => {
+        getMuscleGroups().then(
+            (data) => {
+                setMuscleGroups(data)
+            }).catch(console.error);
+    }, []);
+
+    // set of selected muscle groups ids (since there cannot be duplicate muscle groups)
+    const selectedMuscleGroups = new Set([...primaryIds, ...secondaryIds].filter(Boolean));
+
+    const updateList = (setter, index, value) => {
+        setter((prev) => prev.map((item, i) => (i === index ? value : item)));
+    };
+
+    const removeFromList = (setter, index) => {
+        setter((prev) => prev.filter((_, i) => i !== index));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError("");
+
+        const validPrimary = primaryIds.filter(Boolean);
+        const validSecondary = secondaryIds.filter(Boolean);
+
+        if (!name.trim() || validPrimary.length === 0) {
+            setError("Please enter a name and select at least one primary muscle group.");
             return;
         }
 
-        setExerciseId(e.target.value);
-    }
+        const musclePayload = [
+            ...validPrimary.map((id) => ({ muscleGroupId: Number(id), isPrimary: true })),
+            ...validSecondary.map((id) => ({ muscleGroupId: Number(id), isPrimary: false })),
+        ];
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        
-        // check if exercise is valid
-        if (exerciseId != "") {
-            onSuccessfulSubmit(Number(exerciseId));
-            setExerciseId("");
+        setSubmitting(true);
+
+        try {
+            const saved = initialExercise 
+                ? await updateExercise(initialExercise.id, name.trim(), musclePayload)
+                : await createExercise(name.trim(), musclePayload);
+
+            onSubmit?.(saved);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setSubmitting(false);
         }
     };
 
-    return(
-    <>
-        <label> Add New Exercise: </label>
-        <form type="submit" onSubmit={ handleSubmit }>
+    return (
+        <form onSubmit={handleSubmit}>
 
-            <select 
-                value={exerciseId}
-                onChange={(e) => handleSelectChange(e)}
-                required>
-                <option value="" disabled>-- Select an Exercise --</option>
+            <label>
+                Exercise Name: 
+                <input 
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                />
+            </label>
 
-                {availableExercises.map( (ex) => (
-                    <option key={ex.id} value={ex.id}>
-                    {ex.name} ({ex.category})
-                    </option>
-                ))}
+            {/* Primary Muscle Group */}
+            <div>
+                <label>Primary Muscle Group</label>
+                {
+                    primaryIds.map((id, index) => (
+                        <div key={`primary-${index}`}>
+                            <select
+                                value={id}
+                                onChange={(e) => updateList(setPrimaryIds, index, e.target.value)}
+                                required={index === 0}
+                            >
+                                <option value="" disabled={true}>Select a Muscle Group</option>
 
-                <option value="__ADD_NEW__">{addNewExerciseText}</option>
+                                {muscleGroups.map((mg, index) => (
+                                        <option
+                                            key={mg.id}
+                                            value={String(mg.id)}
+                                            disabled={selectedMuscleGroups.has(String(mg.id)) && String(mg.id) !== id}
+                                            
+                                        >
+                                            {mg.name}
+                                        </option>
+                                ))
+                                }
+                            </select>
 
-            </select>
+                            {/* Delete button for each primary */}
+                            <button 
+                                className="deletePrimary" 
+                                type="button"
+                                onClick={() => removeFromList(setPrimaryIds, index)}
+                                disabled={primaryIds.length <= 1}>-</button>
+                        </div>
+                    ))
+                }
 
-            <button type="submit">Submit</button>
+                {/* Add primary button */}
+                <button 
+                    type="button"
+                    className="addPrimary"
+                    onClick={() => setPrimaryIds((prev) => [...prev, ""])}
+                    disabled={primaryIds.length + secondaryIds.length >= muscleGroups.length}
+                    >+</button>
+            </div>
+
+
+
+            {/* Secondary Muscle Group */}
+            <div>
+                <label>Secondary Muscle Group</label>
+                {
+                    secondaryIds.map((id, index) => (
+                        <div key={`secondary-${index}`}>
+                            <select
+                                value={id}
+                                onChange={(e) => updateList(setSecondaryIds, index, e.target.value)}
+                            >
+                                <option value="" disabled={true}>Select a Muscle Group</option>
+
+                                {muscleGroups.map((mg, index) => (
+                                        <option
+                                            key={mg.id}
+                                            value={String(mg.id)}
+                                            disabled={selectedMuscleGroups.has(String(mg.id)) && String(mg.id) !== id}         
+                                        >
+                                            {mg.name}
+                                        </option>
+                                ))
+                                }
+                            </select>
+
+                            {/* Delete button for each primary */}
+                            <button 
+                                className="deleteSecondary" 
+                                type="button"
+                                onClick={() => removeFromList(setSecondaryIds, index)}
+                                >-</button>
+                        </div>
+                    ))
+                }
+
+                {/* Add primary button */}
+                <button 
+                    type="button"
+                    className="addSecondary"
+                    onClick={() => setSecondaryIds((prev) => [...prev, ""])}
+                    disabled={primaryIds.length + secondaryIds.length >= muscleGroups.length}
+                    >+</button>
+            </div>
+            
+            {error && <p role="alert">{error}</p>}
+
+            <button type="submit" disabled={submitting}>
+                {submitting ? "Saving..." : initialExercise ? "Update Exercise" : "Create Exercise"}
+            </button>
 
         </form>
-
-        <Modal 
-            isOpen={isCreateModalOpen} 
-            onClose={() => setIsCreateModalOpen(false)}
-            title={"Create New Exercise"}>
-            
-            <Form 
-                fields= { [
-                    { name: "name", label: "Name: ", type: "text" },
-                    { name: "category", label: "Category: ", type: "text" }
-                ]}
-                onSubmit={({ name, category }) => handleCreateExercise(name, category)}
-            />
-
-            
-            {createError && <p role="alert">{createError}</p>}
-        </Modal>
-    </>
-    )
+    );
 }

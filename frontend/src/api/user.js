@@ -42,7 +42,7 @@ export const updateUser = (id, changes) =>
 
 // DELETE /api/user/:id (private, must be your own id)
 export const deleteUser = (id) => {
-    const deleted = apiFetch(`user/${id}`, {method: 'DELETE'});
+    const deleted = apiFetch(`/user/${id}`, {method: 'DELETE'});
     setAccessToken(null);
     return deleted
 }

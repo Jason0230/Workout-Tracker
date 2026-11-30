@@ -1,7 +1,7 @@
 import { apiFetch } from "./api";
 
 // GET /api/exercise
-export const getExercises = ({ muscleGroupId, primaryOnly }) => {
+export const getExercises = ({ muscleGroupId, primaryOnly } = {}) => {
     const params = new URLSearchParams();
     if (muscleGroupId) params.set("muscleGroupId", muscleGroupId);
     if (primaryOnly) params.set("primaryOnly", "true");
@@ -11,13 +11,13 @@ export const getExercises = ({ muscleGroupId, primaryOnly }) => {
 }
 
 // POST /api/exercise
-export const createExercise = (data) => apiFetch("/exercise", { method: "POST", body: JSON.stringify(data)});
+export const createExercise = (name, muscleGroups) => apiFetch("/exercise", { method: "POST", body: JSON.stringify({name, muscleGroups})});
 
 // GET /api/exercise/:id
 export const getExercise = (id) => apiFetch(`/exercise/${id}`);
 
 // PUT /api/exercise/:id
-export const updateExercise = (id, data) => apiFetch(`/exercise/${id}`, { method: "PUT", body: JSON.stringify(data) });
+export const updateExercise = (id, name, muscleGroups) => apiFetch(`/exercise/${id}`, { method: "PUT", body: JSON.stringify({name, muscleGroups}) });
 
 // DELETE /api/exercise/:id
 export const deleteExercise = (id) => apiFetch(`/exercise/${id}`, { method: "DELETE" });

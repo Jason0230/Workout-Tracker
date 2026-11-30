@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import WorkoutPanel from './Workout';
 import Modal from "./Modal";
 import Form from "./Form";
+import ExerciseForm from "./ExerciseForm";
+import ExerciseList from "./ExerciseList";
 
 import "./WorkoutLog.css";
 
@@ -151,6 +153,11 @@ export default function WorkoutLog() {
                         submitLabel="Submit"
                     />)}
                 </Modal>
+
+                {/* Test for new exercise form
+                <Modal isOpen={true} title={"title"} onClose={() => {}}>
+                    <ExerciseList onSubmit={()=> {}}/>
+                </Modal>*/}
             </div>
 
             

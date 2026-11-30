@@ -1,18 +1,22 @@
 # Changelog
 
 ## [Unreleased]
-### To Do
-- [ ] Change Exercises Categories to Muscle Group
-- [ ] Menu to Edit Exercises
+### To Do, Ordered by Priority
+- [ ] Change Exercises Categories to Muscle Group instead
+- [ ] Navigation Bar on Top
 - [ ] Overhaul Login Page
 - [ ] Overhaul Register Page
-- [ ] Add rest timer between sets
 - [ ] Add workout history charts
+- [ ] Add rest timer between sets
+- [ ] AI, describe workout
 
 ### Added / Fixed
+- Added a way to add Muscle Groups to Exercises
+- Removed Category from Exercises, Muscle Group is the replacement
+- Added new UI for selecting, adding, editing exercises, to allow filtering and better user experience
 
-## [v1.0.1] - 2026-11-27
-- Fixed Not being able to add Demo Users due to model issues
+## [v1.0.1] - 2026-11-28
+- Fixed Not being able to use Demo Users due to model issues
 - Added being redirected to workout log page, when already logged in
 
 ## [v1.0.0] - 2026-11-27

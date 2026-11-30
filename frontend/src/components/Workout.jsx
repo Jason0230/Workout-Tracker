@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import ExercisePanel from "./Exercise";
 import Modal from "./Modal"
 import ActionMenu from "./ActionMenu";
-import ExerciseForm from "./ExerciseForm";
+import ExerciseList from "./ExerciseList";
 
 import { addExerciseToWorkout, getExerciseFromWorkout, updateWorkoutExercise, removeExerciseFromWorkout } from "../api/workoutExercise";
 import { createSet } from "../api/set";
@@ -133,21 +133,15 @@ export default function WorkoutPanel( { date, onEdit, onDelete, workoutId, handl
             }
             
             <Modal isOpen={createModalIsOpen} title={"Add Exercise"} onClose={() => setCreateModalIsOpen(false)}>
-                <ExerciseForm 
-                    onSuccessfulSubmit={ handleAddExercise }
-                    availableExercises={ availableExercises }
-                    onExerciseCreated={ handleCreateExercise }
-                    initialExerciseId= ""
+                <ExerciseList 
+                    onSubmit={ handleAddExercise }
                     />
             </Modal>
 
             <Modal isOpen={!!editingExercise} title={"Edit Exercise"} onClose={() => setEditingExercise(null)}>
                 {editingExercise && (
-                <ExerciseForm 
-                    onSuccessfulSubmit={ handleEditExercise }
-                    availableExercises={ availableExercises }
-                    onExerciseCreated={ handleCreateExercise }
-                    initialExerciseId={ editingExercise.exercise.id }
+                <ExerciseList
+                    onSubmit={ handleEditExercise }
                     />)}
             </Modal>
         </div>
