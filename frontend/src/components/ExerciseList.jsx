@@ -8,6 +8,8 @@ import { getMuscleGroups } from "../api/muscleGroup";
 import Modal from "./Modal";
 import ExerciseForm from "./ExerciseForm";
 
+import "./ExerciseList.css";
+
 // Body: Scrollable list of valid exercises based on the filter
 export default function ExerciseList({ onSubmit }) {
     // List of muscle groups from database
@@ -67,42 +69,49 @@ export default function ExerciseList({ onSubmit }) {
             {/* Contains Filters */}
             <div className="exerciseListHeader">
                 {/* search filter */}
-                <label htmlFor="searchFilterInput" className="searchFilterLabel">Search: </label>
-                <input 
-                    id="searchFilterInput"
-                    type="text" 
-                    className="searchFilterInput"
-                    value={search}
-                    onChange={(e) => {
-                        setSearch(e.target.value);
-                        
-                    }}
-                />
+                <div className="searchFilter">
+                    <label htmlFor="searchFilterInput" className="searchFilterLabel">Search: </label>
+                    <input 
+                        id="searchFilterInput"
+                        type="text" 
+                        className="searchFilterInput"
+                        value={search}
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                            
+                        }}
+                    />
+                </div>
+                
 
                 {/* Muscle Group */}
-                <label>Filter by: </label>
-                <select 
-                    value={selectedMuscleId} 
-                    className="muscleGroupSelect"
-                    onChange={(e) => {
-                        setSelectedMuscleId(e.target.value)
-                        if (!e.target.value) setPrimaryOnly(false);
-                    }}
-                >
-                    <option value="">All Muscle Groups</option>
-                    {muscleGroups.map((mg) => (
-                        <option 
-                            key={mg.id} 
-                            value={mg.id}>
-                                {mg.name}
-                        </option>
-                    ))}
-                </select>
+                <div className="muscleGroupFilter">
+                    <label htmlFor="muscleGroupSelect">Filter by: </label>
+                    <select 
+                        value={selectedMuscleId} 
+                        className="muscleGroupSelect"
+                        onChange={(e) => {
+                            setSelectedMuscleId(e.target.value)
+                            if (!e.target.value) setPrimaryOnly(false);
+                        }}
+                    >
+                        <option value="">All Muscle Groups</option>
+                        {muscleGroups.map((mg) => (
+                            <option 
+                                key={mg.id} 
+                                value={mg.id}>
+                                    {mg.name}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                
 
                 {/* Primary Only */}
                 <label>
                     <input
                         type="checkbox"
+                        className="checkbox"
                         checked={primaryOnly}
                         disabled={!selectedMuscleId}
                         onChange={(e) => setPrimaryOnly(e.target.checked)}
@@ -114,6 +123,7 @@ export default function ExerciseList({ onSubmit }) {
                 <label>
                     <input
                         type="checkbox"
+                        className="checkbox"
                         checked={customOnly}
                         onChange={(e) => setCustomOnly(e.target.checked)}
                     />
@@ -140,6 +150,7 @@ export default function ExerciseList({ onSubmit }) {
             <div className="exerciseListFooter">
                 {/* Submit Button */}
                 <button
+                    className="submitButton"
                     type="button"
                     disabled={!selectedId}
                     onClick={() => {
@@ -152,6 +163,7 @@ export default function ExerciseList({ onSubmit }) {
 
                 {/* Create new Exercise Button */}
                 <button
+                    className="createButton"
                     type="button"
                     onClick={() => setCreateModalVisible(true)}
                 >Create New Exercise</button>

@@ -11,15 +11,18 @@ export default function Modal( { isOpen, onClose, title, children } ) {
     <div className="modal-backdrop" onClick={onClose}>  
         
         <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={onClose}>&times;</button>
+            
 
-            <div className="header">
-                <h3>{title}</h3>
+            <div className="modal-header">
+                <label>{title}</label>
+
+                <button className="modal-close" onClick={onClose}>&times;</button>
             </div>
 
             <div className="modal-body">
                 {children}
             </div>
+            
         </div>
 
     </div>

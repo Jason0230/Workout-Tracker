@@ -78,7 +78,7 @@ textarea:focus {
   background-color: var(--text-primary);
   color: var(--bg-page);
   border: none;
-  padding: 8px 16px;
+  padding: 16px 16px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -94,7 +94,7 @@ textarea:focus {
   background: transparent;
   color: var(--text-muted);
   border: 1px dashed var(--bg-elevated);
-  padding: 9px 12px;
+  padding: 12px 12px;
   border-radius: 6px;
   margin-top: 10px;
   font-weight: 500;
