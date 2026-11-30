@@ -32,7 +32,6 @@ model Exercise {
     userId      Int?        // null = default exercise all users have access
     user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
     name        String      
-    category    String
     workoutExercises WorkoutExercise[]
     muscleGroups ExerciseMuscleGroup[]
 
@@ -69,7 +68,6 @@ model MuscleGroup {
 // A model that holds a single muscle group for an exercises, says if it is a primary muscle
 // group or not (for compound movements)
 model ExerciseMuscleGroup {
-    id              Int         @id @default(autoincrement())
     isPrimary       Boolean     @default(true)
 
     muscleGroupId   Int
@@ -77,4 +75,6 @@ model ExerciseMuscleGroup {
 
     exerciseId      Int
     exercise        Exercise    @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+    @@id([exerciseId, muscleGroupId])
 }

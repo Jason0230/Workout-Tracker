@@ -111,8 +111,7 @@ exports.Prisma.WorkoutScalarFieldEnum = {
 exports.Prisma.ExerciseScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  name: 'name',
-  category: 'category'
+  name: 'name'
 };
 
 exports.Prisma.WorkoutExerciseScalarFieldEnum = {
@@ -128,6 +127,17 @@ exports.Prisma.SetScalarFieldEnum = {
   order: 'order',
   weight: 'weight',
   weight_unit: 'weight_unit'
+};
+
+exports.Prisma.MuscleGroupScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+};
+
+exports.Prisma.ExerciseMuscleGroupScalarFieldEnum = {
+  isPrimary: 'isPrimary',
+  muscleGroupId: 'muscleGroupId',
+  exerciseId: 'exerciseId'
 };
 
 exports.Prisma.SortOrder = {
@@ -148,12 +158,15 @@ exports.Prisma.UserOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.ExerciseOrderByRelevanceFieldEnum = {
-  name: 'name',
-  category: 'category'
+  name: 'name'
 };
 
 exports.Prisma.SetOrderByRelevanceFieldEnum = {
   weight_unit: 'weight_unit'
+};
+
+exports.Prisma.MuscleGroupOrderByRelevanceFieldEnum = {
+  name: 'name'
 };
 
 
@@ -162,7 +175,9 @@ exports.Prisma.ModelName = {
   Workout: 'Workout',
   Exercise: 'Exercise',
   WorkoutExercise: 'WorkoutExercise',
-  Set: 'Set'
+  Set: 'Set',
+  MuscleGroup: 'MuscleGroup',
+  ExerciseMuscleGroup: 'ExerciseMuscleGroup'
 };
 /**
  * Create the Client
@@ -211,13 +226,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id           Int        @id @default(autoincrement())\n  username     String\n  email        String     @unique\n  password     String\n  refreshToken String?\n  workouts     Workout[]\n  exercises    Exercise[]\n  createdAt    DateTime   @default(now())\n}\n\nmodel Workout {\n  id               Int               @id @default(autoincrement())\n  userId           Int\n  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)\n  date             DateTime\n  workoutExercises WorkoutExercise[]\n}\n\nmodel Exercise {\n  id               Int               @id @default(autoincrement())\n  userId           Int? // null = default exercise all users have access\n  user             User?             @relation(fields: [userId], references: [id], onDelete: Cascade)\n  name             String\n  category         String\n  workoutExercises WorkoutExercise[]\n\n  @@unique([name, userId]) // prevents a user from creating duplicate names\n}\n\nmodel WorkoutExercise {\n  id         Int      @id @default(autoincrement())\n  workoutId  Int\n  workout    Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)\n  exerciseId Int\n  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)\n  sets       Set[]\n}\n\nmodel Set {\n  id                Int             @id @default(autoincrement())\n  workoutExerciseId Int\n  workoutExercise   WorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)\n  reps              Int\n  order             Int // the order of which set is first..last\n  weight            Float\n  weight_unit       String\n}\n",
-  "inlineSchemaHash": "4aa847a74ded41b96a922b7e3e6140771a4e531966df0415c4b5e198184a49ef",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id           Int        @id @default(autoincrement())\n  username     String\n  email        String     @unique\n  password     String\n  refreshToken String?\n  workouts     Workout[]\n  exercises    Exercise[]\n  createdAt    DateTime   @default(now())\n}\n\nmodel Workout {\n  id               Int               @id @default(autoincrement())\n  userId           Int\n  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)\n  date             DateTime\n  workoutExercises WorkoutExercise[]\n}\n\nmodel Exercise {\n  id               Int                   @id @default(autoincrement())\n  userId           Int? // null = default exercise all users have access\n  user             User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)\n  name             String\n  workoutExercises WorkoutExercise[]\n  muscleGroups     ExerciseMuscleGroup[]\n\n  @@unique([name, userId]) // prevents a user from creating duplicate names\n}\n\nmodel WorkoutExercise {\n  id         Int      @id @default(autoincrement())\n  workoutId  Int\n  workout    Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)\n  exerciseId Int\n  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)\n  sets       Set[]\n}\n\nmodel Set {\n  id                Int             @id @default(autoincrement())\n  workoutExerciseId Int\n  workoutExercise   WorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)\n  reps              Int\n  order             Int // the order of which set is first..last\n  weight            Float\n  weight_unit       String\n}\n\n// Model for a Muscle Group e.g.: Chest, Quads\nmodel MuscleGroup {\n  id   Int    @id @default(autoincrement())\n  name String @unique\n\n  exerciseMuscleGroup ExerciseMuscleGroup[]\n}\n\n// A model that holds a single muscle group for an exercises, says if it is a primary muscle\n// group or not (for compound movements)\nmodel ExerciseMuscleGroup {\n  isPrimary Boolean @default(true)\n\n  muscleGroupId Int\n  muscleGroup   MuscleGroup @relation(fields: [muscleGroupId], references: [id], onDelete: Cascade)\n\n  exerciseId Int\n  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)\n\n  @@id([exerciseId, muscleGroupId])\n}\n",
+  "inlineSchemaHash": "b2fd69305b8dd7bf965071bc459e26b57a6ad3dd95f48cb9286785841f5735a1",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"username\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refreshToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"workouts\",\"kind\":\"object\",\"type\":\"Workout\",\"relationName\":\"UserToWorkout\"},{\"name\":\"exercises\",\"kind\":\"object\",\"type\":\"Exercise\",\"relationName\":\"ExerciseToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"Workout\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToWorkout\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"workoutExercises\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"WorkoutToWorkoutExercise\"}],\"dbName\":null},\"Exercise\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"ExerciseToUser\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"category\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"workoutExercises\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"ExerciseToWorkoutExercise\"}],\"dbName\":null},\"WorkoutExercise\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workout\",\"kind\":\"object\",\"type\":\"Workout\",\"relationName\":\"WorkoutToWorkoutExercise\"},{\"name\":\"exerciseId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"exercise\",\"kind\":\"object\",\"type\":\"Exercise\",\"relationName\":\"ExerciseToWorkoutExercise\"},{\"name\":\"sets\",\"kind\":\"object\",\"type\":\"Set\",\"relationName\":\"SetToWorkoutExercise\"}],\"dbName\":null},\"Set\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutExerciseId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutExercise\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"SetToWorkoutExercise\"},{\"name\":\"reps\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"order\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"weight\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"weight_unit\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"username\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refreshToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"workouts\",\"kind\":\"object\",\"type\":\"Workout\",\"relationName\":\"UserToWorkout\"},{\"name\":\"exercises\",\"kind\":\"object\",\"type\":\"Exercise\",\"relationName\":\"ExerciseToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"Workout\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToWorkout\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"workoutExercises\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"WorkoutToWorkoutExercise\"}],\"dbName\":null},\"Exercise\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"ExerciseToUser\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"workoutExercises\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"ExerciseToWorkoutExercise\"},{\"name\":\"muscleGroups\",\"kind\":\"object\",\"type\":\"ExerciseMuscleGroup\",\"relationName\":\"ExerciseToExerciseMuscleGroup\"}],\"dbName\":null},\"WorkoutExercise\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workout\",\"kind\":\"object\",\"type\":\"Workout\",\"relationName\":\"WorkoutToWorkoutExercise\"},{\"name\":\"exerciseId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"exercise\",\"kind\":\"object\",\"type\":\"Exercise\",\"relationName\":\"ExerciseToWorkoutExercise\"},{\"name\":\"sets\",\"kind\":\"object\",\"type\":\"Set\",\"relationName\":\"SetToWorkoutExercise\"}],\"dbName\":null},\"Set\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutExerciseId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"workoutExercise\",\"kind\":\"object\",\"type\":\"WorkoutExercise\",\"relationName\":\"SetToWorkoutExercise\"},{\"name\":\"reps\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"order\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"weight\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"weight_unit\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"MuscleGroup\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"exerciseMuscleGroup\",\"kind\":\"object\",\"type\":\"ExerciseMuscleGroup\",\"relationName\":\"ExerciseMuscleGroupToMuscleGroup\"}],\"dbName\":null},\"ExerciseMuscleGroup\":{\"fields\":[{\"name\":\"isPrimary\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"muscleGroupId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"muscleGroup\",\"kind\":\"object\",\"type\":\"MuscleGroup\",\"relationName\":\"ExerciseMuscleGroupToMuscleGroup\"},{\"name\":\"exerciseId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"exercise\",\"kind\":\"object\",\"type\":\"Exercise\",\"relationName\":\"ExerciseToExerciseMuscleGroup\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

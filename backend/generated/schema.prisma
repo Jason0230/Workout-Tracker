@@ -28,12 +28,12 @@ model Workout {
 }
 
 model Exercise {
-  id               Int               @id @default(autoincrement())
+  id               Int                   @id @default(autoincrement())
   userId           Int? // null = default exercise all users have access
-  user             User?             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user             User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
   name             String
-  category         String
   workoutExercises WorkoutExercise[]
+  muscleGroups     ExerciseMuscleGroup[]
 
   @@unique([name, userId]) // prevents a user from creating duplicate names
 }
@@ -55,4 +55,26 @@ model Set {
   order             Int // the order of which set is first..last
   weight            Float
   weight_unit       String
+}
+
+// Model for a Muscle Group e.g.: Chest, Quads
+model MuscleGroup {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  exerciseMuscleGroup ExerciseMuscleGroup[]
+}
+
+// A model that holds a single muscle group for an exercises, says if it is a primary muscle
+// group or not (for compound movements)
+model ExerciseMuscleGroup {
+  isPrimary Boolean @default(true)
+
+  muscleGroupId Int
+  muscleGroup   MuscleGroup @relation(fields: [muscleGroupId], references: [id], onDelete: Cascade)
+
+  exerciseId Int
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@id([exerciseId, muscleGroupId])
 }

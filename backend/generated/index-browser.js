@@ -139,8 +139,7 @@ exports.Prisma.WorkoutScalarFieldEnum = {
 exports.Prisma.ExerciseScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  name: 'name',
-  category: 'category'
+  name: 'name'
 };
 
 exports.Prisma.WorkoutExerciseScalarFieldEnum = {
@@ -156,6 +155,17 @@ exports.Prisma.SetScalarFieldEnum = {
   order: 'order',
   weight: 'weight',
   weight_unit: 'weight_unit'
+};
+
+exports.Prisma.MuscleGroupScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+};
+
+exports.Prisma.ExerciseMuscleGroupScalarFieldEnum = {
+  isPrimary: 'isPrimary',
+  muscleGroupId: 'muscleGroupId',
+  exerciseId: 'exerciseId'
 };
 
 exports.Prisma.SortOrder = {
@@ -176,12 +186,15 @@ exports.Prisma.UserOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.ExerciseOrderByRelevanceFieldEnum = {
-  name: 'name',
-  category: 'category'
+  name: 'name'
 };
 
 exports.Prisma.SetOrderByRelevanceFieldEnum = {
   weight_unit: 'weight_unit'
+};
+
+exports.Prisma.MuscleGroupOrderByRelevanceFieldEnum = {
+  name: 'name'
 };
 
 
@@ -190,7 +203,9 @@ exports.Prisma.ModelName = {
   Workout: 'Workout',
   Exercise: 'Exercise',
   WorkoutExercise: 'WorkoutExercise',
-  Set: 'Set'
+  Set: 'Set',
+  MuscleGroup: 'MuscleGroup',
+  ExerciseMuscleGroup: 'ExerciseMuscleGroup'
 };
 
 /**

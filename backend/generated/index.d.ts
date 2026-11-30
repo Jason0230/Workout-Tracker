@@ -38,6 +38,16 @@ export type WorkoutExercise = $Result.DefaultSelection<Prisma.$WorkoutExercisePa
  * 
  */
 export type Set = $Result.DefaultSelection<Prisma.$SetPayload>
+/**
+ * Model MuscleGroup
+ * 
+ */
+export type MuscleGroup = $Result.DefaultSelection<Prisma.$MuscleGroupPayload>
+/**
+ * Model ExerciseMuscleGroup
+ * 
+ */
+export type ExerciseMuscleGroup = $Result.DefaultSelection<Prisma.$ExerciseMuscleGroupPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -206,6 +216,26 @@ export class PrismaClient<
     * ```
     */
   get set(): Prisma.SetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.muscleGroup`: Exposes CRUD operations for the **MuscleGroup** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MuscleGroups
+    * const muscleGroups = await prisma.muscleGroup.findMany()
+    * ```
+    */
+  get muscleGroup(): Prisma.MuscleGroupDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.exerciseMuscleGroup`: Exposes CRUD operations for the **ExerciseMuscleGroup** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExerciseMuscleGroups
+    * const exerciseMuscleGroups = await prisma.exerciseMuscleGroup.findMany()
+    * ```
+    */
+  get exerciseMuscleGroup(): Prisma.ExerciseMuscleGroupDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -651,7 +681,9 @@ export namespace Prisma {
     Workout: 'Workout',
     Exercise: 'Exercise',
     WorkoutExercise: 'WorkoutExercise',
-    Set: 'Set'
+    Set: 'Set',
+    MuscleGroup: 'MuscleGroup',
+    ExerciseMuscleGroup: 'ExerciseMuscleGroup'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,7 +702,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "workout" | "exercise" | "workoutExercise" | "set"
+      modelProps: "user" | "workout" | "exercise" | "workoutExercise" | "set" | "muscleGroup" | "exerciseMuscleGroup"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1004,6 +1036,138 @@ export namespace Prisma {
           }
         }
       }
+      MuscleGroup: {
+        payload: Prisma.$MuscleGroupPayload<ExtArgs>
+        fields: Prisma.MuscleGroupFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MuscleGroupFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MuscleGroupFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          findFirst: {
+            args: Prisma.MuscleGroupFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MuscleGroupFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          findMany: {
+            args: Prisma.MuscleGroupFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>[]
+          }
+          create: {
+            args: Prisma.MuscleGroupCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          createMany: {
+            args: Prisma.MuscleGroupCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.MuscleGroupDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          update: {
+            args: Prisma.MuscleGroupUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          deleteMany: {
+            args: Prisma.MuscleGroupDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MuscleGroupUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MuscleGroupUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MuscleGroupPayload>
+          }
+          aggregate: {
+            args: Prisma.MuscleGroupAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMuscleGroup>
+          }
+          groupBy: {
+            args: Prisma.MuscleGroupGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MuscleGroupGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MuscleGroupCountArgs<ExtArgs>
+            result: $Utils.Optional<MuscleGroupCountAggregateOutputType> | number
+          }
+        }
+      }
+      ExerciseMuscleGroup: {
+        payload: Prisma.$ExerciseMuscleGroupPayload<ExtArgs>
+        fields: Prisma.ExerciseMuscleGroupFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExerciseMuscleGroupFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExerciseMuscleGroupFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          findFirst: {
+            args: Prisma.ExerciseMuscleGroupFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExerciseMuscleGroupFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          findMany: {
+            args: Prisma.ExerciseMuscleGroupFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>[]
+          }
+          create: {
+            args: Prisma.ExerciseMuscleGroupCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          createMany: {
+            args: Prisma.ExerciseMuscleGroupCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ExerciseMuscleGroupDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          update: {
+            args: Prisma.ExerciseMuscleGroupUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExerciseMuscleGroupDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExerciseMuscleGroupUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ExerciseMuscleGroupUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExerciseMuscleGroupPayload>
+          }
+          aggregate: {
+            args: Prisma.ExerciseMuscleGroupAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExerciseMuscleGroup>
+          }
+          groupBy: {
+            args: Prisma.ExerciseMuscleGroupGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExerciseMuscleGroupGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExerciseMuscleGroupCountArgs<ExtArgs>
+            result: $Utils.Optional<ExerciseMuscleGroupCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1105,6 +1269,8 @@ export namespace Prisma {
     exercise?: ExerciseOmit
     workoutExercise?: WorkoutExerciseOmit
     set?: SetOmit
+    muscleGroup?: MuscleGroupOmit
+    exerciseMuscleGroup?: ExerciseMuscleGroupOmit
   }
 
   /* Types for Logging */
@@ -1257,10 +1423,12 @@ export namespace Prisma {
 
   export type ExerciseCountOutputType = {
     workoutExercises: number
+    muscleGroups: number
   }
 
   export type ExerciseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     workoutExercises?: boolean | ExerciseCountOutputTypeCountWorkoutExercisesArgs
+    muscleGroups?: boolean | ExerciseCountOutputTypeCountMuscleGroupsArgs
   }
 
   // Custom InputTypes
@@ -1279,6 +1447,13 @@ export namespace Prisma {
    */
   export type ExerciseCountOutputTypeCountWorkoutExercisesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WorkoutExerciseWhereInput
+  }
+
+  /**
+   * ExerciseCountOutputType without action
+   */
+  export type ExerciseCountOutputTypeCountMuscleGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExerciseMuscleGroupWhereInput
   }
 
 
@@ -1310,6 +1485,37 @@ export namespace Prisma {
    */
   export type WorkoutExerciseCountOutputTypeCountSetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SetWhereInput
+  }
+
+
+  /**
+   * Count Type MuscleGroupCountOutputType
+   */
+
+  export type MuscleGroupCountOutputType = {
+    exerciseMuscleGroup: number
+  }
+
+  export type MuscleGroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exerciseMuscleGroup?: boolean | MuscleGroupCountOutputTypeCountExerciseMuscleGroupArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MuscleGroupCountOutputType without action
+   */
+  export type MuscleGroupCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroupCountOutputType
+     */
+    select?: MuscleGroupCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MuscleGroupCountOutputType without action
+   */
+  export type MuscleGroupCountOutputTypeCountExerciseMuscleGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExerciseMuscleGroupWhereInput
   }
 
 
@@ -3346,21 +3552,18 @@ export namespace Prisma {
     id: number | null
     userId: number | null
     name: string | null
-    category: string | null
   }
 
   export type ExerciseMaxAggregateOutputType = {
     id: number | null
     userId: number | null
     name: string | null
-    category: string | null
   }
 
   export type ExerciseCountAggregateOutputType = {
     id: number
     userId: number
     name: number
-    category: number
     _all: number
   }
 
@@ -3379,21 +3582,18 @@ export namespace Prisma {
     id?: true
     userId?: true
     name?: true
-    category?: true
   }
 
   export type ExerciseMaxAggregateInputType = {
     id?: true
     userId?: true
     name?: true
-    category?: true
   }
 
   export type ExerciseCountAggregateInputType = {
     id?: true
     userId?: true
     name?: true
-    category?: true
     _all?: true
   }
 
@@ -3487,7 +3687,6 @@ export namespace Prisma {
     id: number
     userId: number | null
     name: string
-    category: string
     _count: ExerciseCountAggregateOutputType | null
     _avg: ExerciseAvgAggregateOutputType | null
     _sum: ExerciseSumAggregateOutputType | null
@@ -3513,9 +3712,9 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     name?: boolean
-    category?: boolean
     user?: boolean | Exercise$userArgs<ExtArgs>
     workoutExercises?: boolean | Exercise$workoutExercisesArgs<ExtArgs>
+    muscleGroups?: boolean | Exercise$muscleGroupsArgs<ExtArgs>
     _count?: boolean | ExerciseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["exercise"]>
 
@@ -3525,13 +3724,13 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     name?: boolean
-    category?: boolean
   }
 
-  export type ExerciseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "category", ExtArgs["result"]["exercise"]>
+  export type ExerciseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name", ExtArgs["result"]["exercise"]>
   export type ExerciseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Exercise$userArgs<ExtArgs>
     workoutExercises?: boolean | Exercise$workoutExercisesArgs<ExtArgs>
+    muscleGroups?: boolean | Exercise$muscleGroupsArgs<ExtArgs>
     _count?: boolean | ExerciseCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -3540,12 +3739,12 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
       workoutExercises: Prisma.$WorkoutExercisePayload<ExtArgs>[]
+      muscleGroups: Prisma.$ExerciseMuscleGroupPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       userId: number | null
       name: string
-      category: string
     }, ExtArgs["result"]["exercise"]>
     composites: {}
   }
@@ -3888,6 +4087,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Exercise$userArgs<ExtArgs> = {}>(args?: Subset<T, Exercise$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     workoutExercises<T extends Exercise$workoutExercisesArgs<ExtArgs> = {}>(args?: Subset<T, Exercise$workoutExercisesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkoutExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    muscleGroups<T extends Exercise$muscleGroupsArgs<ExtArgs> = {}>(args?: Subset<T, Exercise$muscleGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3920,7 +4120,6 @@ export namespace Prisma {
     readonly id: FieldRef<"Exercise", 'Int'>
     readonly userId: FieldRef<"Exercise", 'Int'>
     readonly name: FieldRef<"Exercise", 'String'>
-    readonly category: FieldRef<"Exercise", 'String'>
   }
     
 
@@ -4304,6 +4503,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: WorkoutExerciseScalarFieldEnum | WorkoutExerciseScalarFieldEnum[]
+  }
+
+  /**
+   * Exercise.muscleGroups
+   */
+  export type Exercise$muscleGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    where?: ExerciseMuscleGroupWhereInput
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExerciseMuscleGroupScalarFieldEnum | ExerciseMuscleGroupScalarFieldEnum[]
   }
 
   /**
@@ -6299,6 +6522,1911 @@ export namespace Prisma {
 
 
   /**
+   * Model MuscleGroup
+   */
+
+  export type AggregateMuscleGroup = {
+    _count: MuscleGroupCountAggregateOutputType | null
+    _avg: MuscleGroupAvgAggregateOutputType | null
+    _sum: MuscleGroupSumAggregateOutputType | null
+    _min: MuscleGroupMinAggregateOutputType | null
+    _max: MuscleGroupMaxAggregateOutputType | null
+  }
+
+  export type MuscleGroupAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MuscleGroupSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MuscleGroupMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+  }
+
+  export type MuscleGroupMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+  }
+
+  export type MuscleGroupCountAggregateOutputType = {
+    id: number
+    name: number
+    _all: number
+  }
+
+
+  export type MuscleGroupAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type MuscleGroupSumAggregateInputType = {
+    id?: true
+  }
+
+  export type MuscleGroupMinAggregateInputType = {
+    id?: true
+    name?: true
+  }
+
+  export type MuscleGroupMaxAggregateInputType = {
+    id?: true
+    name?: true
+  }
+
+  export type MuscleGroupCountAggregateInputType = {
+    id?: true
+    name?: true
+    _all?: true
+  }
+
+  export type MuscleGroupAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MuscleGroup to aggregate.
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MuscleGroups to fetch.
+     */
+    orderBy?: MuscleGroupOrderByWithRelationInput | MuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MuscleGroups
+    **/
+    _count?: true | MuscleGroupCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MuscleGroupAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MuscleGroupSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MuscleGroupMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MuscleGroupMaxAggregateInputType
+  }
+
+  export type GetMuscleGroupAggregateType<T extends MuscleGroupAggregateArgs> = {
+        [P in keyof T & keyof AggregateMuscleGroup]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMuscleGroup[P]>
+      : GetScalarType<T[P], AggregateMuscleGroup[P]>
+  }
+
+
+
+
+  export type MuscleGroupGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MuscleGroupWhereInput
+    orderBy?: MuscleGroupOrderByWithAggregationInput | MuscleGroupOrderByWithAggregationInput[]
+    by: MuscleGroupScalarFieldEnum[] | MuscleGroupScalarFieldEnum
+    having?: MuscleGroupScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MuscleGroupCountAggregateInputType | true
+    _avg?: MuscleGroupAvgAggregateInputType
+    _sum?: MuscleGroupSumAggregateInputType
+    _min?: MuscleGroupMinAggregateInputType
+    _max?: MuscleGroupMaxAggregateInputType
+  }
+
+  export type MuscleGroupGroupByOutputType = {
+    id: number
+    name: string
+    _count: MuscleGroupCountAggregateOutputType | null
+    _avg: MuscleGroupAvgAggregateOutputType | null
+    _sum: MuscleGroupSumAggregateOutputType | null
+    _min: MuscleGroupMinAggregateOutputType | null
+    _max: MuscleGroupMaxAggregateOutputType | null
+  }
+
+  type GetMuscleGroupGroupByPayload<T extends MuscleGroupGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MuscleGroupGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MuscleGroupGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MuscleGroupGroupByOutputType[P]>
+            : GetScalarType<T[P], MuscleGroupGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MuscleGroupSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    exerciseMuscleGroup?: boolean | MuscleGroup$exerciseMuscleGroupArgs<ExtArgs>
+    _count?: boolean | MuscleGroupCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["muscleGroup"]>
+
+
+
+  export type MuscleGroupSelectScalar = {
+    id?: boolean
+    name?: boolean
+  }
+
+  export type MuscleGroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name", ExtArgs["result"]["muscleGroup"]>
+  export type MuscleGroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    exerciseMuscleGroup?: boolean | MuscleGroup$exerciseMuscleGroupArgs<ExtArgs>
+    _count?: boolean | MuscleGroupCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $MuscleGroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MuscleGroup"
+    objects: {
+      exerciseMuscleGroup: Prisma.$ExerciseMuscleGroupPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+    }, ExtArgs["result"]["muscleGroup"]>
+    composites: {}
+  }
+
+  type MuscleGroupGetPayload<S extends boolean | null | undefined | MuscleGroupDefaultArgs> = $Result.GetResult<Prisma.$MuscleGroupPayload, S>
+
+  type MuscleGroupCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MuscleGroupFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MuscleGroupCountAggregateInputType | true
+    }
+
+  export interface MuscleGroupDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MuscleGroup'], meta: { name: 'MuscleGroup' } }
+    /**
+     * Find zero or one MuscleGroup that matches the filter.
+     * @param {MuscleGroupFindUniqueArgs} args - Arguments to find a MuscleGroup
+     * @example
+     * // Get one MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MuscleGroupFindUniqueArgs>(args: SelectSubset<T, MuscleGroupFindUniqueArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MuscleGroup that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MuscleGroupFindUniqueOrThrowArgs} args - Arguments to find a MuscleGroup
+     * @example
+     * // Get one MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MuscleGroupFindUniqueOrThrowArgs>(args: SelectSubset<T, MuscleGroupFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MuscleGroup that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupFindFirstArgs} args - Arguments to find a MuscleGroup
+     * @example
+     * // Get one MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MuscleGroupFindFirstArgs>(args?: SelectSubset<T, MuscleGroupFindFirstArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MuscleGroup that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupFindFirstOrThrowArgs} args - Arguments to find a MuscleGroup
+     * @example
+     * // Get one MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MuscleGroupFindFirstOrThrowArgs>(args?: SelectSubset<T, MuscleGroupFindFirstOrThrowArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MuscleGroups that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MuscleGroups
+     * const muscleGroups = await prisma.muscleGroup.findMany()
+     * 
+     * // Get first 10 MuscleGroups
+     * const muscleGroups = await prisma.muscleGroup.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const muscleGroupWithIdOnly = await prisma.muscleGroup.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MuscleGroupFindManyArgs>(args?: SelectSubset<T, MuscleGroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MuscleGroup.
+     * @param {MuscleGroupCreateArgs} args - Arguments to create a MuscleGroup.
+     * @example
+     * // Create one MuscleGroup
+     * const MuscleGroup = await prisma.muscleGroup.create({
+     *   data: {
+     *     // ... data to create a MuscleGroup
+     *   }
+     * })
+     * 
+     */
+    create<T extends MuscleGroupCreateArgs>(args: SelectSubset<T, MuscleGroupCreateArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MuscleGroups.
+     * @param {MuscleGroupCreateManyArgs} args - Arguments to create many MuscleGroups.
+     * @example
+     * // Create many MuscleGroups
+     * const muscleGroup = await prisma.muscleGroup.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MuscleGroupCreateManyArgs>(args?: SelectSubset<T, MuscleGroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a MuscleGroup.
+     * @param {MuscleGroupDeleteArgs} args - Arguments to delete one MuscleGroup.
+     * @example
+     * // Delete one MuscleGroup
+     * const MuscleGroup = await prisma.muscleGroup.delete({
+     *   where: {
+     *     // ... filter to delete one MuscleGroup
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MuscleGroupDeleteArgs>(args: SelectSubset<T, MuscleGroupDeleteArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MuscleGroup.
+     * @param {MuscleGroupUpdateArgs} args - Arguments to update one MuscleGroup.
+     * @example
+     * // Update one MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MuscleGroupUpdateArgs>(args: SelectSubset<T, MuscleGroupUpdateArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MuscleGroups.
+     * @param {MuscleGroupDeleteManyArgs} args - Arguments to filter MuscleGroups to delete.
+     * @example
+     * // Delete a few MuscleGroups
+     * const { count } = await prisma.muscleGroup.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MuscleGroupDeleteManyArgs>(args?: SelectSubset<T, MuscleGroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MuscleGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MuscleGroups
+     * const muscleGroup = await prisma.muscleGroup.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MuscleGroupUpdateManyArgs>(args: SelectSubset<T, MuscleGroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MuscleGroup.
+     * @param {MuscleGroupUpsertArgs} args - Arguments to update or create a MuscleGroup.
+     * @example
+     * // Update or create a MuscleGroup
+     * const muscleGroup = await prisma.muscleGroup.upsert({
+     *   create: {
+     *     // ... data to create a MuscleGroup
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MuscleGroup we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MuscleGroupUpsertArgs>(args: SelectSubset<T, MuscleGroupUpsertArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MuscleGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupCountArgs} args - Arguments to filter MuscleGroups to count.
+     * @example
+     * // Count the number of MuscleGroups
+     * const count = await prisma.muscleGroup.count({
+     *   where: {
+     *     // ... the filter for the MuscleGroups we want to count
+     *   }
+     * })
+    **/
+    count<T extends MuscleGroupCountArgs>(
+      args?: Subset<T, MuscleGroupCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MuscleGroupCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MuscleGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MuscleGroupAggregateArgs>(args: Subset<T, MuscleGroupAggregateArgs>): Prisma.PrismaPromise<GetMuscleGroupAggregateType<T>>
+
+    /**
+     * Group by MuscleGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MuscleGroupGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MuscleGroupGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MuscleGroupGroupByArgs['orderBy'] }
+        : { orderBy?: MuscleGroupGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MuscleGroupGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMuscleGroupGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MuscleGroup model
+   */
+  readonly fields: MuscleGroupFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MuscleGroup.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MuscleGroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    exerciseMuscleGroup<T extends MuscleGroup$exerciseMuscleGroupArgs<ExtArgs> = {}>(args?: Subset<T, MuscleGroup$exerciseMuscleGroupArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MuscleGroup model
+   */
+  interface MuscleGroupFieldRefs {
+    readonly id: FieldRef<"MuscleGroup", 'Int'>
+    readonly name: FieldRef<"MuscleGroup", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MuscleGroup findUnique
+   */
+  export type MuscleGroupFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which MuscleGroup to fetch.
+     */
+    where: MuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * MuscleGroup findUniqueOrThrow
+   */
+  export type MuscleGroupFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which MuscleGroup to fetch.
+     */
+    where: MuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * MuscleGroup findFirst
+   */
+  export type MuscleGroupFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which MuscleGroup to fetch.
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MuscleGroups to fetch.
+     */
+    orderBy?: MuscleGroupOrderByWithRelationInput | MuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MuscleGroups.
+     */
+    cursor?: MuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MuscleGroups.
+     */
+    distinct?: MuscleGroupScalarFieldEnum | MuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * MuscleGroup findFirstOrThrow
+   */
+  export type MuscleGroupFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which MuscleGroup to fetch.
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MuscleGroups to fetch.
+     */
+    orderBy?: MuscleGroupOrderByWithRelationInput | MuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MuscleGroups.
+     */
+    cursor?: MuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MuscleGroups.
+     */
+    distinct?: MuscleGroupScalarFieldEnum | MuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * MuscleGroup findMany
+   */
+  export type MuscleGroupFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which MuscleGroups to fetch.
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MuscleGroups to fetch.
+     */
+    orderBy?: MuscleGroupOrderByWithRelationInput | MuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MuscleGroups.
+     */
+    cursor?: MuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MuscleGroups.
+     */
+    skip?: number
+    distinct?: MuscleGroupScalarFieldEnum | MuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * MuscleGroup create
+   */
+  export type MuscleGroupCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MuscleGroup.
+     */
+    data: XOR<MuscleGroupCreateInput, MuscleGroupUncheckedCreateInput>
+  }
+
+  /**
+   * MuscleGroup createMany
+   */
+  export type MuscleGroupCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MuscleGroups.
+     */
+    data: MuscleGroupCreateManyInput | MuscleGroupCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MuscleGroup update
+   */
+  export type MuscleGroupUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MuscleGroup.
+     */
+    data: XOR<MuscleGroupUpdateInput, MuscleGroupUncheckedUpdateInput>
+    /**
+     * Choose, which MuscleGroup to update.
+     */
+    where: MuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * MuscleGroup updateMany
+   */
+  export type MuscleGroupUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MuscleGroups.
+     */
+    data: XOR<MuscleGroupUpdateManyMutationInput, MuscleGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which MuscleGroups to update
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * Limit how many MuscleGroups to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MuscleGroup upsert
+   */
+  export type MuscleGroupUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MuscleGroup to update in case it exists.
+     */
+    where: MuscleGroupWhereUniqueInput
+    /**
+     * In case the MuscleGroup found by the `where` argument doesn't exist, create a new MuscleGroup with this data.
+     */
+    create: XOR<MuscleGroupCreateInput, MuscleGroupUncheckedCreateInput>
+    /**
+     * In case the MuscleGroup was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MuscleGroupUpdateInput, MuscleGroupUncheckedUpdateInput>
+  }
+
+  /**
+   * MuscleGroup delete
+   */
+  export type MuscleGroupDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter which MuscleGroup to delete.
+     */
+    where: MuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * MuscleGroup deleteMany
+   */
+  export type MuscleGroupDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MuscleGroups to delete
+     */
+    where?: MuscleGroupWhereInput
+    /**
+     * Limit how many MuscleGroups to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MuscleGroup.exerciseMuscleGroup
+   */
+  export type MuscleGroup$exerciseMuscleGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    where?: ExerciseMuscleGroupWhereInput
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExerciseMuscleGroupScalarFieldEnum | ExerciseMuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * MuscleGroup without action
+   */
+  export type MuscleGroupDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MuscleGroup
+     */
+    select?: MuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MuscleGroup
+     */
+    omit?: MuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MuscleGroupInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ExerciseMuscleGroup
+   */
+
+  export type AggregateExerciseMuscleGroup = {
+    _count: ExerciseMuscleGroupCountAggregateOutputType | null
+    _avg: ExerciseMuscleGroupAvgAggregateOutputType | null
+    _sum: ExerciseMuscleGroupSumAggregateOutputType | null
+    _min: ExerciseMuscleGroupMinAggregateOutputType | null
+    _max: ExerciseMuscleGroupMaxAggregateOutputType | null
+  }
+
+  export type ExerciseMuscleGroupAvgAggregateOutputType = {
+    muscleGroupId: number | null
+    exerciseId: number | null
+  }
+
+  export type ExerciseMuscleGroupSumAggregateOutputType = {
+    muscleGroupId: number | null
+    exerciseId: number | null
+  }
+
+  export type ExerciseMuscleGroupMinAggregateOutputType = {
+    isPrimary: boolean | null
+    muscleGroupId: number | null
+    exerciseId: number | null
+  }
+
+  export type ExerciseMuscleGroupMaxAggregateOutputType = {
+    isPrimary: boolean | null
+    muscleGroupId: number | null
+    exerciseId: number | null
+  }
+
+  export type ExerciseMuscleGroupCountAggregateOutputType = {
+    isPrimary: number
+    muscleGroupId: number
+    exerciseId: number
+    _all: number
+  }
+
+
+  export type ExerciseMuscleGroupAvgAggregateInputType = {
+    muscleGroupId?: true
+    exerciseId?: true
+  }
+
+  export type ExerciseMuscleGroupSumAggregateInputType = {
+    muscleGroupId?: true
+    exerciseId?: true
+  }
+
+  export type ExerciseMuscleGroupMinAggregateInputType = {
+    isPrimary?: true
+    muscleGroupId?: true
+    exerciseId?: true
+  }
+
+  export type ExerciseMuscleGroupMaxAggregateInputType = {
+    isPrimary?: true
+    muscleGroupId?: true
+    exerciseId?: true
+  }
+
+  export type ExerciseMuscleGroupCountAggregateInputType = {
+    isPrimary?: true
+    muscleGroupId?: true
+    exerciseId?: true
+    _all?: true
+  }
+
+  export type ExerciseMuscleGroupAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExerciseMuscleGroup to aggregate.
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExerciseMuscleGroups to fetch.
+     */
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExerciseMuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExerciseMuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExerciseMuscleGroups
+    **/
+    _count?: true | ExerciseMuscleGroupCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExerciseMuscleGroupAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExerciseMuscleGroupSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExerciseMuscleGroupMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExerciseMuscleGroupMaxAggregateInputType
+  }
+
+  export type GetExerciseMuscleGroupAggregateType<T extends ExerciseMuscleGroupAggregateArgs> = {
+        [P in keyof T & keyof AggregateExerciseMuscleGroup]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExerciseMuscleGroup[P]>
+      : GetScalarType<T[P], AggregateExerciseMuscleGroup[P]>
+  }
+
+
+
+
+  export type ExerciseMuscleGroupGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExerciseMuscleGroupWhereInput
+    orderBy?: ExerciseMuscleGroupOrderByWithAggregationInput | ExerciseMuscleGroupOrderByWithAggregationInput[]
+    by: ExerciseMuscleGroupScalarFieldEnum[] | ExerciseMuscleGroupScalarFieldEnum
+    having?: ExerciseMuscleGroupScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExerciseMuscleGroupCountAggregateInputType | true
+    _avg?: ExerciseMuscleGroupAvgAggregateInputType
+    _sum?: ExerciseMuscleGroupSumAggregateInputType
+    _min?: ExerciseMuscleGroupMinAggregateInputType
+    _max?: ExerciseMuscleGroupMaxAggregateInputType
+  }
+
+  export type ExerciseMuscleGroupGroupByOutputType = {
+    isPrimary: boolean
+    muscleGroupId: number
+    exerciseId: number
+    _count: ExerciseMuscleGroupCountAggregateOutputType | null
+    _avg: ExerciseMuscleGroupAvgAggregateOutputType | null
+    _sum: ExerciseMuscleGroupSumAggregateOutputType | null
+    _min: ExerciseMuscleGroupMinAggregateOutputType | null
+    _max: ExerciseMuscleGroupMaxAggregateOutputType | null
+  }
+
+  type GetExerciseMuscleGroupGroupByPayload<T extends ExerciseMuscleGroupGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExerciseMuscleGroupGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExerciseMuscleGroupGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExerciseMuscleGroupGroupByOutputType[P]>
+            : GetScalarType<T[P], ExerciseMuscleGroupGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExerciseMuscleGroupSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    isPrimary?: boolean
+    muscleGroupId?: boolean
+    exerciseId?: boolean
+    muscleGroup?: boolean | MuscleGroupDefaultArgs<ExtArgs>
+    exercise?: boolean | ExerciseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["exerciseMuscleGroup"]>
+
+
+
+  export type ExerciseMuscleGroupSelectScalar = {
+    isPrimary?: boolean
+    muscleGroupId?: boolean
+    exerciseId?: boolean
+  }
+
+  export type ExerciseMuscleGroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"isPrimary" | "muscleGroupId" | "exerciseId", ExtArgs["result"]["exerciseMuscleGroup"]>
+  export type ExerciseMuscleGroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    muscleGroup?: boolean | MuscleGroupDefaultArgs<ExtArgs>
+    exercise?: boolean | ExerciseDefaultArgs<ExtArgs>
+  }
+
+  export type $ExerciseMuscleGroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExerciseMuscleGroup"
+    objects: {
+      muscleGroup: Prisma.$MuscleGroupPayload<ExtArgs>
+      exercise: Prisma.$ExercisePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      isPrimary: boolean
+      muscleGroupId: number
+      exerciseId: number
+    }, ExtArgs["result"]["exerciseMuscleGroup"]>
+    composites: {}
+  }
+
+  type ExerciseMuscleGroupGetPayload<S extends boolean | null | undefined | ExerciseMuscleGroupDefaultArgs> = $Result.GetResult<Prisma.$ExerciseMuscleGroupPayload, S>
+
+  type ExerciseMuscleGroupCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExerciseMuscleGroupFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExerciseMuscleGroupCountAggregateInputType | true
+    }
+
+  export interface ExerciseMuscleGroupDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExerciseMuscleGroup'], meta: { name: 'ExerciseMuscleGroup' } }
+    /**
+     * Find zero or one ExerciseMuscleGroup that matches the filter.
+     * @param {ExerciseMuscleGroupFindUniqueArgs} args - Arguments to find a ExerciseMuscleGroup
+     * @example
+     * // Get one ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExerciseMuscleGroupFindUniqueArgs>(args: SelectSubset<T, ExerciseMuscleGroupFindUniqueArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExerciseMuscleGroup that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExerciseMuscleGroupFindUniqueOrThrowArgs} args - Arguments to find a ExerciseMuscleGroup
+     * @example
+     * // Get one ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExerciseMuscleGroupFindUniqueOrThrowArgs>(args: SelectSubset<T, ExerciseMuscleGroupFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExerciseMuscleGroup that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupFindFirstArgs} args - Arguments to find a ExerciseMuscleGroup
+     * @example
+     * // Get one ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExerciseMuscleGroupFindFirstArgs>(args?: SelectSubset<T, ExerciseMuscleGroupFindFirstArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExerciseMuscleGroup that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupFindFirstOrThrowArgs} args - Arguments to find a ExerciseMuscleGroup
+     * @example
+     * // Get one ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExerciseMuscleGroupFindFirstOrThrowArgs>(args?: SelectSubset<T, ExerciseMuscleGroupFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExerciseMuscleGroups that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExerciseMuscleGroups
+     * const exerciseMuscleGroups = await prisma.exerciseMuscleGroup.findMany()
+     * 
+     * // Get first 10 ExerciseMuscleGroups
+     * const exerciseMuscleGroups = await prisma.exerciseMuscleGroup.findMany({ take: 10 })
+     * 
+     * // Only select the `isPrimary`
+     * const exerciseMuscleGroupWithIsPrimaryOnly = await prisma.exerciseMuscleGroup.findMany({ select: { isPrimary: true } })
+     * 
+     */
+    findMany<T extends ExerciseMuscleGroupFindManyArgs>(args?: SelectSubset<T, ExerciseMuscleGroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExerciseMuscleGroup.
+     * @param {ExerciseMuscleGroupCreateArgs} args - Arguments to create a ExerciseMuscleGroup.
+     * @example
+     * // Create one ExerciseMuscleGroup
+     * const ExerciseMuscleGroup = await prisma.exerciseMuscleGroup.create({
+     *   data: {
+     *     // ... data to create a ExerciseMuscleGroup
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExerciseMuscleGroupCreateArgs>(args: SelectSubset<T, ExerciseMuscleGroupCreateArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExerciseMuscleGroups.
+     * @param {ExerciseMuscleGroupCreateManyArgs} args - Arguments to create many ExerciseMuscleGroups.
+     * @example
+     * // Create many ExerciseMuscleGroups
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExerciseMuscleGroupCreateManyArgs>(args?: SelectSubset<T, ExerciseMuscleGroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ExerciseMuscleGroup.
+     * @param {ExerciseMuscleGroupDeleteArgs} args - Arguments to delete one ExerciseMuscleGroup.
+     * @example
+     * // Delete one ExerciseMuscleGroup
+     * const ExerciseMuscleGroup = await prisma.exerciseMuscleGroup.delete({
+     *   where: {
+     *     // ... filter to delete one ExerciseMuscleGroup
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExerciseMuscleGroupDeleteArgs>(args: SelectSubset<T, ExerciseMuscleGroupDeleteArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExerciseMuscleGroup.
+     * @param {ExerciseMuscleGroupUpdateArgs} args - Arguments to update one ExerciseMuscleGroup.
+     * @example
+     * // Update one ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExerciseMuscleGroupUpdateArgs>(args: SelectSubset<T, ExerciseMuscleGroupUpdateArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExerciseMuscleGroups.
+     * @param {ExerciseMuscleGroupDeleteManyArgs} args - Arguments to filter ExerciseMuscleGroups to delete.
+     * @example
+     * // Delete a few ExerciseMuscleGroups
+     * const { count } = await prisma.exerciseMuscleGroup.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExerciseMuscleGroupDeleteManyArgs>(args?: SelectSubset<T, ExerciseMuscleGroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExerciseMuscleGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExerciseMuscleGroups
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExerciseMuscleGroupUpdateManyArgs>(args: SelectSubset<T, ExerciseMuscleGroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ExerciseMuscleGroup.
+     * @param {ExerciseMuscleGroupUpsertArgs} args - Arguments to update or create a ExerciseMuscleGroup.
+     * @example
+     * // Update or create a ExerciseMuscleGroup
+     * const exerciseMuscleGroup = await prisma.exerciseMuscleGroup.upsert({
+     *   create: {
+     *     // ... data to create a ExerciseMuscleGroup
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExerciseMuscleGroup we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExerciseMuscleGroupUpsertArgs>(args: SelectSubset<T, ExerciseMuscleGroupUpsertArgs<ExtArgs>>): Prisma__ExerciseMuscleGroupClient<$Result.GetResult<Prisma.$ExerciseMuscleGroupPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExerciseMuscleGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupCountArgs} args - Arguments to filter ExerciseMuscleGroups to count.
+     * @example
+     * // Count the number of ExerciseMuscleGroups
+     * const count = await prisma.exerciseMuscleGroup.count({
+     *   where: {
+     *     // ... the filter for the ExerciseMuscleGroups we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExerciseMuscleGroupCountArgs>(
+      args?: Subset<T, ExerciseMuscleGroupCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExerciseMuscleGroupCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExerciseMuscleGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExerciseMuscleGroupAggregateArgs>(args: Subset<T, ExerciseMuscleGroupAggregateArgs>): Prisma.PrismaPromise<GetExerciseMuscleGroupAggregateType<T>>
+
+    /**
+     * Group by ExerciseMuscleGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExerciseMuscleGroupGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExerciseMuscleGroupGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExerciseMuscleGroupGroupByArgs['orderBy'] }
+        : { orderBy?: ExerciseMuscleGroupGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExerciseMuscleGroupGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExerciseMuscleGroupGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExerciseMuscleGroup model
+   */
+  readonly fields: ExerciseMuscleGroupFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExerciseMuscleGroup.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExerciseMuscleGroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    muscleGroup<T extends MuscleGroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MuscleGroupDefaultArgs<ExtArgs>>): Prisma__MuscleGroupClient<$Result.GetResult<Prisma.$MuscleGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    exercise<T extends ExerciseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExerciseDefaultArgs<ExtArgs>>): Prisma__ExerciseClient<$Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExerciseMuscleGroup model
+   */
+  interface ExerciseMuscleGroupFieldRefs {
+    readonly isPrimary: FieldRef<"ExerciseMuscleGroup", 'Boolean'>
+    readonly muscleGroupId: FieldRef<"ExerciseMuscleGroup", 'Int'>
+    readonly exerciseId: FieldRef<"ExerciseMuscleGroup", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExerciseMuscleGroup findUnique
+   */
+  export type ExerciseMuscleGroupFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ExerciseMuscleGroup to fetch.
+     */
+    where: ExerciseMuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * ExerciseMuscleGroup findUniqueOrThrow
+   */
+  export type ExerciseMuscleGroupFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ExerciseMuscleGroup to fetch.
+     */
+    where: ExerciseMuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * ExerciseMuscleGroup findFirst
+   */
+  export type ExerciseMuscleGroupFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ExerciseMuscleGroup to fetch.
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExerciseMuscleGroups to fetch.
+     */
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExerciseMuscleGroups.
+     */
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExerciseMuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExerciseMuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExerciseMuscleGroups.
+     */
+    distinct?: ExerciseMuscleGroupScalarFieldEnum | ExerciseMuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ExerciseMuscleGroup findFirstOrThrow
+   */
+  export type ExerciseMuscleGroupFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ExerciseMuscleGroup to fetch.
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExerciseMuscleGroups to fetch.
+     */
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExerciseMuscleGroups.
+     */
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExerciseMuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExerciseMuscleGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExerciseMuscleGroups.
+     */
+    distinct?: ExerciseMuscleGroupScalarFieldEnum | ExerciseMuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ExerciseMuscleGroup findMany
+   */
+  export type ExerciseMuscleGroupFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ExerciseMuscleGroups to fetch.
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExerciseMuscleGroups to fetch.
+     */
+    orderBy?: ExerciseMuscleGroupOrderByWithRelationInput | ExerciseMuscleGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExerciseMuscleGroups.
+     */
+    cursor?: ExerciseMuscleGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExerciseMuscleGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExerciseMuscleGroups.
+     */
+    skip?: number
+    distinct?: ExerciseMuscleGroupScalarFieldEnum | ExerciseMuscleGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ExerciseMuscleGroup create
+   */
+  export type ExerciseMuscleGroupCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExerciseMuscleGroup.
+     */
+    data: XOR<ExerciseMuscleGroupCreateInput, ExerciseMuscleGroupUncheckedCreateInput>
+  }
+
+  /**
+   * ExerciseMuscleGroup createMany
+   */
+  export type ExerciseMuscleGroupCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExerciseMuscleGroups.
+     */
+    data: ExerciseMuscleGroupCreateManyInput | ExerciseMuscleGroupCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExerciseMuscleGroup update
+   */
+  export type ExerciseMuscleGroupUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExerciseMuscleGroup.
+     */
+    data: XOR<ExerciseMuscleGroupUpdateInput, ExerciseMuscleGroupUncheckedUpdateInput>
+    /**
+     * Choose, which ExerciseMuscleGroup to update.
+     */
+    where: ExerciseMuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * ExerciseMuscleGroup updateMany
+   */
+  export type ExerciseMuscleGroupUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExerciseMuscleGroups.
+     */
+    data: XOR<ExerciseMuscleGroupUpdateManyMutationInput, ExerciseMuscleGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which ExerciseMuscleGroups to update
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * Limit how many ExerciseMuscleGroups to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExerciseMuscleGroup upsert
+   */
+  export type ExerciseMuscleGroupUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExerciseMuscleGroup to update in case it exists.
+     */
+    where: ExerciseMuscleGroupWhereUniqueInput
+    /**
+     * In case the ExerciseMuscleGroup found by the `where` argument doesn't exist, create a new ExerciseMuscleGroup with this data.
+     */
+    create: XOR<ExerciseMuscleGroupCreateInput, ExerciseMuscleGroupUncheckedCreateInput>
+    /**
+     * In case the ExerciseMuscleGroup was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExerciseMuscleGroupUpdateInput, ExerciseMuscleGroupUncheckedUpdateInput>
+  }
+
+  /**
+   * ExerciseMuscleGroup delete
+   */
+  export type ExerciseMuscleGroupDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+    /**
+     * Filter which ExerciseMuscleGroup to delete.
+     */
+    where: ExerciseMuscleGroupWhereUniqueInput
+  }
+
+  /**
+   * ExerciseMuscleGroup deleteMany
+   */
+  export type ExerciseMuscleGroupDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExerciseMuscleGroups to delete
+     */
+    where?: ExerciseMuscleGroupWhereInput
+    /**
+     * Limit how many ExerciseMuscleGroups to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExerciseMuscleGroup without action
+   */
+  export type ExerciseMuscleGroupDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExerciseMuscleGroup
+     */
+    select?: ExerciseMuscleGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExerciseMuscleGroup
+     */
+    omit?: ExerciseMuscleGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExerciseMuscleGroupInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -6336,8 +8464,7 @@ export namespace Prisma {
   export const ExerciseScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
-    name: 'name',
-    category: 'category'
+    name: 'name'
   };
 
   export type ExerciseScalarFieldEnum = (typeof ExerciseScalarFieldEnum)[keyof typeof ExerciseScalarFieldEnum]
@@ -6362,6 +8489,23 @@ export namespace Prisma {
   };
 
   export type SetScalarFieldEnum = (typeof SetScalarFieldEnum)[keyof typeof SetScalarFieldEnum]
+
+
+  export const MuscleGroupScalarFieldEnum: {
+    id: 'id',
+    name: 'name'
+  };
+
+  export type MuscleGroupScalarFieldEnum = (typeof MuscleGroupScalarFieldEnum)[keyof typeof MuscleGroupScalarFieldEnum]
+
+
+  export const ExerciseMuscleGroupScalarFieldEnum: {
+    isPrimary: 'isPrimary',
+    muscleGroupId: 'muscleGroupId',
+    exerciseId: 'exerciseId'
+  };
+
+  export type ExerciseMuscleGroupScalarFieldEnum = (typeof ExerciseMuscleGroupScalarFieldEnum)[keyof typeof ExerciseMuscleGroupScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6391,8 +8535,7 @@ export namespace Prisma {
 
 
   export const ExerciseOrderByRelevanceFieldEnum: {
-    name: 'name',
-    category: 'category'
+    name: 'name'
   };
 
   export type ExerciseOrderByRelevanceFieldEnum = (typeof ExerciseOrderByRelevanceFieldEnum)[keyof typeof ExerciseOrderByRelevanceFieldEnum]
@@ -6403,6 +8546,13 @@ export namespace Prisma {
   };
 
   export type SetOrderByRelevanceFieldEnum = (typeof SetOrderByRelevanceFieldEnum)[keyof typeof SetOrderByRelevanceFieldEnum]
+
+
+  export const MuscleGroupOrderByRelevanceFieldEnum: {
+    name: 'name'
+  };
+
+  export type MuscleGroupOrderByRelevanceFieldEnum = (typeof MuscleGroupOrderByRelevanceFieldEnum)[keyof typeof MuscleGroupOrderByRelevanceFieldEnum]
 
 
   /**
@@ -6435,6 +8585,13 @@ export namespace Prisma {
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
   /**
    * Deep Input Types
@@ -6564,18 +8721,18 @@ export namespace Prisma {
     id?: IntFilter<"Exercise"> | number
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
-    category?: StringFilter<"Exercise"> | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     workoutExercises?: WorkoutExerciseListRelationFilter
+    muscleGroups?: ExerciseMuscleGroupListRelationFilter
   }
 
   export type ExerciseOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
     name?: SortOrder
-    category?: SortOrder
     user?: UserOrderByWithRelationInput
     workoutExercises?: WorkoutExerciseOrderByRelationAggregateInput
+    muscleGroups?: ExerciseMuscleGroupOrderByRelationAggregateInput
     _relevance?: ExerciseOrderByRelevanceInput
   }
 
@@ -6587,16 +8744,15 @@ export namespace Prisma {
     NOT?: ExerciseWhereInput | ExerciseWhereInput[]
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
-    category?: StringFilter<"Exercise"> | string
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     workoutExercises?: WorkoutExerciseListRelationFilter
+    muscleGroups?: ExerciseMuscleGroupListRelationFilter
   }, "id" | "name_userId">
 
   export type ExerciseOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
     name?: SortOrder
-    category?: SortOrder
     _count?: ExerciseCountOrderByAggregateInput
     _avg?: ExerciseAvgOrderByAggregateInput
     _max?: ExerciseMaxOrderByAggregateInput
@@ -6611,7 +8767,6 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Exercise"> | number
     userId?: IntNullableWithAggregatesFilter<"Exercise"> | number | null
     name?: StringWithAggregatesFilter<"Exercise"> | string
-    category?: StringWithAggregatesFilter<"Exercise"> | string
   }
 
   export type WorkoutExerciseWhereInput = {
@@ -6730,6 +8885,100 @@ export namespace Prisma {
     weight_unit?: StringWithAggregatesFilter<"Set"> | string
   }
 
+  export type MuscleGroupWhereInput = {
+    AND?: MuscleGroupWhereInput | MuscleGroupWhereInput[]
+    OR?: MuscleGroupWhereInput[]
+    NOT?: MuscleGroupWhereInput | MuscleGroupWhereInput[]
+    id?: IntFilter<"MuscleGroup"> | number
+    name?: StringFilter<"MuscleGroup"> | string
+    exerciseMuscleGroup?: ExerciseMuscleGroupListRelationFilter
+  }
+
+  export type MuscleGroupOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    exerciseMuscleGroup?: ExerciseMuscleGroupOrderByRelationAggregateInput
+    _relevance?: MuscleGroupOrderByRelevanceInput
+  }
+
+  export type MuscleGroupWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    AND?: MuscleGroupWhereInput | MuscleGroupWhereInput[]
+    OR?: MuscleGroupWhereInput[]
+    NOT?: MuscleGroupWhereInput | MuscleGroupWhereInput[]
+    exerciseMuscleGroup?: ExerciseMuscleGroupListRelationFilter
+  }, "id" | "name">
+
+  export type MuscleGroupOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    _count?: MuscleGroupCountOrderByAggregateInput
+    _avg?: MuscleGroupAvgOrderByAggregateInput
+    _max?: MuscleGroupMaxOrderByAggregateInput
+    _min?: MuscleGroupMinOrderByAggregateInput
+    _sum?: MuscleGroupSumOrderByAggregateInput
+  }
+
+  export type MuscleGroupScalarWhereWithAggregatesInput = {
+    AND?: MuscleGroupScalarWhereWithAggregatesInput | MuscleGroupScalarWhereWithAggregatesInput[]
+    OR?: MuscleGroupScalarWhereWithAggregatesInput[]
+    NOT?: MuscleGroupScalarWhereWithAggregatesInput | MuscleGroupScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"MuscleGroup"> | number
+    name?: StringWithAggregatesFilter<"MuscleGroup"> | string
+  }
+
+  export type ExerciseMuscleGroupWhereInput = {
+    AND?: ExerciseMuscleGroupWhereInput | ExerciseMuscleGroupWhereInput[]
+    OR?: ExerciseMuscleGroupWhereInput[]
+    NOT?: ExerciseMuscleGroupWhereInput | ExerciseMuscleGroupWhereInput[]
+    isPrimary?: BoolFilter<"ExerciseMuscleGroup"> | boolean
+    muscleGroupId?: IntFilter<"ExerciseMuscleGroup"> | number
+    exerciseId?: IntFilter<"ExerciseMuscleGroup"> | number
+    muscleGroup?: XOR<MuscleGroupScalarRelationFilter, MuscleGroupWhereInput>
+    exercise?: XOR<ExerciseScalarRelationFilter, ExerciseWhereInput>
+  }
+
+  export type ExerciseMuscleGroupOrderByWithRelationInput = {
+    isPrimary?: SortOrder
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+    muscleGroup?: MuscleGroupOrderByWithRelationInput
+    exercise?: ExerciseOrderByWithRelationInput
+  }
+
+  export type ExerciseMuscleGroupWhereUniqueInput = Prisma.AtLeast<{
+    exerciseId_muscleGroupId?: ExerciseMuscleGroupExerciseIdMuscleGroupIdCompoundUniqueInput
+    AND?: ExerciseMuscleGroupWhereInput | ExerciseMuscleGroupWhereInput[]
+    OR?: ExerciseMuscleGroupWhereInput[]
+    NOT?: ExerciseMuscleGroupWhereInput | ExerciseMuscleGroupWhereInput[]
+    isPrimary?: BoolFilter<"ExerciseMuscleGroup"> | boolean
+    muscleGroupId?: IntFilter<"ExerciseMuscleGroup"> | number
+    exerciseId?: IntFilter<"ExerciseMuscleGroup"> | number
+    muscleGroup?: XOR<MuscleGroupScalarRelationFilter, MuscleGroupWhereInput>
+    exercise?: XOR<ExerciseScalarRelationFilter, ExerciseWhereInput>
+  }, "exerciseId_muscleGroupId">
+
+  export type ExerciseMuscleGroupOrderByWithAggregationInput = {
+    isPrimary?: SortOrder
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+    _count?: ExerciseMuscleGroupCountOrderByAggregateInput
+    _avg?: ExerciseMuscleGroupAvgOrderByAggregateInput
+    _max?: ExerciseMuscleGroupMaxOrderByAggregateInput
+    _min?: ExerciseMuscleGroupMinOrderByAggregateInput
+    _sum?: ExerciseMuscleGroupSumOrderByAggregateInput
+  }
+
+  export type ExerciseMuscleGroupScalarWhereWithAggregatesInput = {
+    AND?: ExerciseMuscleGroupScalarWhereWithAggregatesInput | ExerciseMuscleGroupScalarWhereWithAggregatesInput[]
+    OR?: ExerciseMuscleGroupScalarWhereWithAggregatesInput[]
+    NOT?: ExerciseMuscleGroupScalarWhereWithAggregatesInput | ExerciseMuscleGroupScalarWhereWithAggregatesInput[]
+    isPrimary?: BoolWithAggregatesFilter<"ExerciseMuscleGroup"> | boolean
+    muscleGroupId?: IntWithAggregatesFilter<"ExerciseMuscleGroup"> | number
+    exerciseId?: IntWithAggregatesFilter<"ExerciseMuscleGroup"> | number
+  }
+
   export type UserCreateInput = {
     username: string
     email: string
@@ -6842,51 +9091,48 @@ export namespace Prisma {
 
   export type ExerciseCreateInput = {
     name: string
-    category: string
     user?: UserCreateNestedOneWithoutExercisesInput
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
+    muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseUncheckedCreateInput = {
     id?: number
     userId?: number | null
     name: string
-    category: string
     workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
+    muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
     user?: UserUpdateOneWithoutExercisesNestedInput
     workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
+    muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
   }
 
   export type ExerciseUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
     workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
+    muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
 
   export type ExerciseCreateManyInput = {
     id?: number
     userId?: number | null
     name: string
-    category: string
   }
 
   export type ExerciseUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
   }
 
   export type ExerciseUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
   }
 
   export type WorkoutExerciseCreateInput = {
@@ -6988,6 +9234,82 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     weight?: FloatFieldUpdateOperationsInput | number
     weight_unit?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MuscleGroupCreateInput = {
+    name: string
+    exerciseMuscleGroup?: ExerciseMuscleGroupCreateNestedManyWithoutMuscleGroupInput
+  }
+
+  export type MuscleGroupUncheckedCreateInput = {
+    id?: number
+    name: string
+    exerciseMuscleGroup?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutMuscleGroupInput
+  }
+
+  export type MuscleGroupUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    exerciseMuscleGroup?: ExerciseMuscleGroupUpdateManyWithoutMuscleGroupNestedInput
+  }
+
+  export type MuscleGroupUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    exerciseMuscleGroup?: ExerciseMuscleGroupUncheckedUpdateManyWithoutMuscleGroupNestedInput
+  }
+
+  export type MuscleGroupCreateManyInput = {
+    id?: number
+    name: string
+  }
+
+  export type MuscleGroupUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MuscleGroupUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ExerciseMuscleGroupCreateInput = {
+    isPrimary?: boolean
+    muscleGroup: MuscleGroupCreateNestedOneWithoutExerciseMuscleGroupInput
+    exercise: ExerciseCreateNestedOneWithoutMuscleGroupsInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedCreateInput = {
+    isPrimary?: boolean
+    muscleGroupId: number
+    exerciseId: number
+  }
+
+  export type ExerciseMuscleGroupUpdateInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroup?: MuscleGroupUpdateOneRequiredWithoutExerciseMuscleGroupNestedInput
+    exercise?: ExerciseUpdateOneRequiredWithoutMuscleGroupsNestedInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroupId?: IntFieldUpdateOperationsInput | number
+    exerciseId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ExerciseMuscleGroupCreateManyInput = {
+    isPrimary?: boolean
+    muscleGroupId: number
+    exerciseId: number
+  }
+
+  export type ExerciseMuscleGroupUpdateManyMutationInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateManyInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroupId?: IntFieldUpdateOperationsInput | number
+    exerciseId?: IntFieldUpdateOperationsInput | number
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -7233,6 +9555,16 @@ export namespace Prisma {
     isNot?: UserWhereInput | null
   }
 
+  export type ExerciseMuscleGroupListRelationFilter = {
+    every?: ExerciseMuscleGroupWhereInput
+    some?: ExerciseMuscleGroupWhereInput
+    none?: ExerciseMuscleGroupWhereInput
+  }
+
+  export type ExerciseMuscleGroupOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ExerciseOrderByRelevanceInput = {
     fields: ExerciseOrderByRelevanceFieldEnum | ExerciseOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -7248,7 +9580,6 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
-    category?: SortOrder
   }
 
   export type ExerciseAvgOrderByAggregateInput = {
@@ -7260,14 +9591,12 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
-    category?: SortOrder
   }
 
   export type ExerciseMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
-    category?: SortOrder
   }
 
   export type ExerciseSumOrderByAggregateInput = {
@@ -7420,6 +9749,86 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type MuscleGroupOrderByRelevanceInput = {
+    fields: MuscleGroupOrderByRelevanceFieldEnum | MuscleGroupOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type MuscleGroupCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+  }
+
+  export type MuscleGroupAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type MuscleGroupMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+  }
+
+  export type MuscleGroupMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+  }
+
+  export type MuscleGroupSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type MuscleGroupScalarRelationFilter = {
+    is?: MuscleGroupWhereInput
+    isNot?: MuscleGroupWhereInput
+  }
+
+  export type ExerciseMuscleGroupExerciseIdMuscleGroupIdCompoundUniqueInput = {
+    exerciseId: number
+    muscleGroupId: number
+  }
+
+  export type ExerciseMuscleGroupCountOrderByAggregateInput = {
+    isPrimary?: SortOrder
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+  }
+
+  export type ExerciseMuscleGroupAvgOrderByAggregateInput = {
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+  }
+
+  export type ExerciseMuscleGroupMaxOrderByAggregateInput = {
+    isPrimary?: SortOrder
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+  }
+
+  export type ExerciseMuscleGroupMinOrderByAggregateInput = {
+    isPrimary?: SortOrder
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+  }
+
+  export type ExerciseMuscleGroupSumOrderByAggregateInput = {
+    muscleGroupId?: SortOrder
+    exerciseId?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type WorkoutCreateNestedManyWithoutUserInput = {
@@ -7595,11 +10004,25 @@ export namespace Prisma {
     connect?: WorkoutExerciseWhereUniqueInput | WorkoutExerciseWhereUniqueInput[]
   }
 
+  export type ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput> | ExerciseMuscleGroupCreateWithoutExerciseInput[] | ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput | ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput[]
+    createMany?: ExerciseMuscleGroupCreateManyExerciseInputEnvelope
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+  }
+
   export type WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput = {
     create?: XOR<WorkoutExerciseCreateWithoutExerciseInput, WorkoutExerciseUncheckedCreateWithoutExerciseInput> | WorkoutExerciseCreateWithoutExerciseInput[] | WorkoutExerciseUncheckedCreateWithoutExerciseInput[]
     connectOrCreate?: WorkoutExerciseCreateOrConnectWithoutExerciseInput | WorkoutExerciseCreateOrConnectWithoutExerciseInput[]
     createMany?: WorkoutExerciseCreateManyExerciseInputEnvelope
     connect?: WorkoutExerciseWhereUniqueInput | WorkoutExerciseWhereUniqueInput[]
+  }
+
+  export type ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput> | ExerciseMuscleGroupCreateWithoutExerciseInput[] | ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput | ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput[]
+    createMany?: ExerciseMuscleGroupCreateManyExerciseInputEnvelope
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
   }
 
   export type UserUpdateOneWithoutExercisesNestedInput = {
@@ -7626,6 +10049,20 @@ export namespace Prisma {
     deleteMany?: WorkoutExerciseScalarWhereInput | WorkoutExerciseScalarWhereInput[]
   }
 
+  export type ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput> | ExerciseMuscleGroupCreateWithoutExerciseInput[] | ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput | ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput[]
+    upsert?: ExerciseMuscleGroupUpsertWithWhereUniqueWithoutExerciseInput | ExerciseMuscleGroupUpsertWithWhereUniqueWithoutExerciseInput[]
+    createMany?: ExerciseMuscleGroupCreateManyExerciseInputEnvelope
+    set?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    disconnect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    delete?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    update?: ExerciseMuscleGroupUpdateWithWhereUniqueWithoutExerciseInput | ExerciseMuscleGroupUpdateWithWhereUniqueWithoutExerciseInput[]
+    updateMany?: ExerciseMuscleGroupUpdateManyWithWhereWithoutExerciseInput | ExerciseMuscleGroupUpdateManyWithWhereWithoutExerciseInput[]
+    deleteMany?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
+  }
+
   export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -7646,6 +10083,20 @@ export namespace Prisma {
     update?: WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseInput | WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseInput[]
     updateMany?: WorkoutExerciseUpdateManyWithWhereWithoutExerciseInput | WorkoutExerciseUpdateManyWithWhereWithoutExerciseInput[]
     deleteMany?: WorkoutExerciseScalarWhereInput | WorkoutExerciseScalarWhereInput[]
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput> | ExerciseMuscleGroupCreateWithoutExerciseInput[] | ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput | ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput[]
+    upsert?: ExerciseMuscleGroupUpsertWithWhereUniqueWithoutExerciseInput | ExerciseMuscleGroupUpsertWithWhereUniqueWithoutExerciseInput[]
+    createMany?: ExerciseMuscleGroupCreateManyExerciseInputEnvelope
+    set?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    disconnect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    delete?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    update?: ExerciseMuscleGroupUpdateWithWhereUniqueWithoutExerciseInput | ExerciseMuscleGroupUpdateWithWhereUniqueWithoutExerciseInput[]
+    updateMany?: ExerciseMuscleGroupUpdateManyWithWhereWithoutExerciseInput | ExerciseMuscleGroupUpdateManyWithWhereWithoutExerciseInput[]
+    deleteMany?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
   }
 
   export type WorkoutCreateNestedOneWithoutWorkoutExercisesInput = {
@@ -7738,6 +10189,80 @@ export namespace Prisma {
     upsert?: WorkoutExerciseUpsertWithoutSetsInput
     connect?: WorkoutExerciseWhereUniqueInput
     update?: XOR<XOR<WorkoutExerciseUpdateToOneWithWhereWithoutSetsInput, WorkoutExerciseUpdateWithoutSetsInput>, WorkoutExerciseUncheckedUpdateWithoutSetsInput>
+  }
+
+  export type ExerciseMuscleGroupCreateNestedManyWithoutMuscleGroupInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput> | ExerciseMuscleGroupCreateWithoutMuscleGroupInput[] | ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput | ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput[]
+    createMany?: ExerciseMuscleGroupCreateManyMuscleGroupInputEnvelope
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+  }
+
+  export type ExerciseMuscleGroupUncheckedCreateNestedManyWithoutMuscleGroupInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput> | ExerciseMuscleGroupCreateWithoutMuscleGroupInput[] | ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput | ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput[]
+    createMany?: ExerciseMuscleGroupCreateManyMuscleGroupInputEnvelope
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+  }
+
+  export type ExerciseMuscleGroupUpdateManyWithoutMuscleGroupNestedInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput> | ExerciseMuscleGroupCreateWithoutMuscleGroupInput[] | ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput | ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput[]
+    upsert?: ExerciseMuscleGroupUpsertWithWhereUniqueWithoutMuscleGroupInput | ExerciseMuscleGroupUpsertWithWhereUniqueWithoutMuscleGroupInput[]
+    createMany?: ExerciseMuscleGroupCreateManyMuscleGroupInputEnvelope
+    set?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    disconnect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    delete?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    update?: ExerciseMuscleGroupUpdateWithWhereUniqueWithoutMuscleGroupInput | ExerciseMuscleGroupUpdateWithWhereUniqueWithoutMuscleGroupInput[]
+    updateMany?: ExerciseMuscleGroupUpdateManyWithWhereWithoutMuscleGroupInput | ExerciseMuscleGroupUpdateManyWithWhereWithoutMuscleGroupInput[]
+    deleteMany?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateManyWithoutMuscleGroupNestedInput = {
+    create?: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput> | ExerciseMuscleGroupCreateWithoutMuscleGroupInput[] | ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput[]
+    connectOrCreate?: ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput | ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput[]
+    upsert?: ExerciseMuscleGroupUpsertWithWhereUniqueWithoutMuscleGroupInput | ExerciseMuscleGroupUpsertWithWhereUniqueWithoutMuscleGroupInput[]
+    createMany?: ExerciseMuscleGroupCreateManyMuscleGroupInputEnvelope
+    set?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    disconnect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    delete?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    connect?: ExerciseMuscleGroupWhereUniqueInput | ExerciseMuscleGroupWhereUniqueInput[]
+    update?: ExerciseMuscleGroupUpdateWithWhereUniqueWithoutMuscleGroupInput | ExerciseMuscleGroupUpdateWithWhereUniqueWithoutMuscleGroupInput[]
+    updateMany?: ExerciseMuscleGroupUpdateManyWithWhereWithoutMuscleGroupInput | ExerciseMuscleGroupUpdateManyWithWhereWithoutMuscleGroupInput[]
+    deleteMany?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
+  }
+
+  export type MuscleGroupCreateNestedOneWithoutExerciseMuscleGroupInput = {
+    create?: XOR<MuscleGroupCreateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedCreateWithoutExerciseMuscleGroupInput>
+    connectOrCreate?: MuscleGroupCreateOrConnectWithoutExerciseMuscleGroupInput
+    connect?: MuscleGroupWhereUniqueInput
+  }
+
+  export type ExerciseCreateNestedOneWithoutMuscleGroupsInput = {
+    create?: XOR<ExerciseCreateWithoutMuscleGroupsInput, ExerciseUncheckedCreateWithoutMuscleGroupsInput>
+    connectOrCreate?: ExerciseCreateOrConnectWithoutMuscleGroupsInput
+    connect?: ExerciseWhereUniqueInput
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type MuscleGroupUpdateOneRequiredWithoutExerciseMuscleGroupNestedInput = {
+    create?: XOR<MuscleGroupCreateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedCreateWithoutExerciseMuscleGroupInput>
+    connectOrCreate?: MuscleGroupCreateOrConnectWithoutExerciseMuscleGroupInput
+    upsert?: MuscleGroupUpsertWithoutExerciseMuscleGroupInput
+    connect?: MuscleGroupWhereUniqueInput
+    update?: XOR<XOR<MuscleGroupUpdateToOneWithWhereWithoutExerciseMuscleGroupInput, MuscleGroupUpdateWithoutExerciseMuscleGroupInput>, MuscleGroupUncheckedUpdateWithoutExerciseMuscleGroupInput>
+  }
+
+  export type ExerciseUpdateOneRequiredWithoutMuscleGroupsNestedInput = {
+    create?: XOR<ExerciseCreateWithoutMuscleGroupsInput, ExerciseUncheckedCreateWithoutMuscleGroupsInput>
+    connectOrCreate?: ExerciseCreateOrConnectWithoutMuscleGroupsInput
+    upsert?: ExerciseUpsertWithoutMuscleGroupsInput
+    connect?: ExerciseWhereUniqueInput
+    update?: XOR<XOR<ExerciseUpdateToOneWithWhereWithoutMuscleGroupsInput, ExerciseUpdateWithoutMuscleGroupsInput>, ExerciseUncheckedUpdateWithoutMuscleGroupsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -7923,6 +10448,19 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type WorkoutCreateWithoutUserInput = {
     date: Date | string
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutWorkoutInput
@@ -7946,15 +10484,15 @@ export namespace Prisma {
 
   export type ExerciseCreateWithoutUserInput = {
     name: string
-    category: string
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
+    muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseUncheckedCreateWithoutUserInput = {
     id?: number
     name: string
-    category: string
     workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
+    muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseCreateOrConnectWithoutUserInput = {
@@ -8015,7 +10553,6 @@ export namespace Prisma {
     id?: IntFilter<"Exercise"> | number
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
-    category?: StringFilter<"Exercise"> | string
   }
 
   export type UserCreateWithoutWorkoutsInput = {
@@ -8163,6 +10700,26 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ExerciseMuscleGroupCreateWithoutExerciseInput = {
+    isPrimary?: boolean
+    muscleGroup: MuscleGroupCreateNestedOneWithoutExerciseMuscleGroupInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput = {
+    isPrimary?: boolean
+    muscleGroupId: number
+  }
+
+  export type ExerciseMuscleGroupCreateOrConnectWithoutExerciseInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    create: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput>
+  }
+
+  export type ExerciseMuscleGroupCreateManyExerciseInputEnvelope = {
+    data: ExerciseMuscleGroupCreateManyExerciseInput | ExerciseMuscleGroupCreateManyExerciseInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutExercisesInput = {
     update: XOR<UserUpdateWithoutExercisesInput, UserUncheckedUpdateWithoutExercisesInput>
     create: XOR<UserCreateWithoutExercisesInput, UserUncheckedCreateWithoutExercisesInput>
@@ -8209,6 +10766,31 @@ export namespace Prisma {
     data: XOR<WorkoutExerciseUpdateManyMutationInput, WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput>
   }
 
+  export type ExerciseMuscleGroupUpsertWithWhereUniqueWithoutExerciseInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    update: XOR<ExerciseMuscleGroupUpdateWithoutExerciseInput, ExerciseMuscleGroupUncheckedUpdateWithoutExerciseInput>
+    create: XOR<ExerciseMuscleGroupCreateWithoutExerciseInput, ExerciseMuscleGroupUncheckedCreateWithoutExerciseInput>
+  }
+
+  export type ExerciseMuscleGroupUpdateWithWhereUniqueWithoutExerciseInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    data: XOR<ExerciseMuscleGroupUpdateWithoutExerciseInput, ExerciseMuscleGroupUncheckedUpdateWithoutExerciseInput>
+  }
+
+  export type ExerciseMuscleGroupUpdateManyWithWhereWithoutExerciseInput = {
+    where: ExerciseMuscleGroupScalarWhereInput
+    data: XOR<ExerciseMuscleGroupUpdateManyMutationInput, ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseInput>
+  }
+
+  export type ExerciseMuscleGroupScalarWhereInput = {
+    AND?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
+    OR?: ExerciseMuscleGroupScalarWhereInput[]
+    NOT?: ExerciseMuscleGroupScalarWhereInput | ExerciseMuscleGroupScalarWhereInput[]
+    isPrimary?: BoolFilter<"ExerciseMuscleGroup"> | boolean
+    muscleGroupId?: IntFilter<"ExerciseMuscleGroup"> | number
+    exerciseId?: IntFilter<"ExerciseMuscleGroup"> | number
+  }
+
   export type WorkoutCreateWithoutWorkoutExercisesInput = {
     date: Date | string
     user: UserCreateNestedOneWithoutWorkoutsInput
@@ -8227,15 +10809,15 @@ export namespace Prisma {
 
   export type ExerciseCreateWithoutWorkoutExercisesInput = {
     name: string
-    category: string
     user?: UserCreateNestedOneWithoutExercisesInput
+    muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseUncheckedCreateWithoutWorkoutExercisesInput = {
     id?: number
     userId?: number | null
     name: string
-    category: string
+    muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseCreateOrConnectWithoutWorkoutExercisesInput = {
@@ -8303,15 +10885,15 @@ export namespace Prisma {
 
   export type ExerciseUpdateWithoutWorkoutExercisesInput = {
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
     user?: UserUpdateOneWithoutExercisesNestedInput
+    muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
   }
 
   export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
+    muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
 
   export type SetUpsertWithWhereUniqueWithoutWorkoutExerciseInput = {
@@ -8380,6 +10962,118 @@ export namespace Prisma {
     exerciseId?: IntFieldUpdateOperationsInput | number
   }
 
+  export type ExerciseMuscleGroupCreateWithoutMuscleGroupInput = {
+    isPrimary?: boolean
+    exercise: ExerciseCreateNestedOneWithoutMuscleGroupsInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput = {
+    isPrimary?: boolean
+    exerciseId: number
+  }
+
+  export type ExerciseMuscleGroupCreateOrConnectWithoutMuscleGroupInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    create: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput>
+  }
+
+  export type ExerciseMuscleGroupCreateManyMuscleGroupInputEnvelope = {
+    data: ExerciseMuscleGroupCreateManyMuscleGroupInput | ExerciseMuscleGroupCreateManyMuscleGroupInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ExerciseMuscleGroupUpsertWithWhereUniqueWithoutMuscleGroupInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    update: XOR<ExerciseMuscleGroupUpdateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedUpdateWithoutMuscleGroupInput>
+    create: XOR<ExerciseMuscleGroupCreateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedCreateWithoutMuscleGroupInput>
+  }
+
+  export type ExerciseMuscleGroupUpdateWithWhereUniqueWithoutMuscleGroupInput = {
+    where: ExerciseMuscleGroupWhereUniqueInput
+    data: XOR<ExerciseMuscleGroupUpdateWithoutMuscleGroupInput, ExerciseMuscleGroupUncheckedUpdateWithoutMuscleGroupInput>
+  }
+
+  export type ExerciseMuscleGroupUpdateManyWithWhereWithoutMuscleGroupInput = {
+    where: ExerciseMuscleGroupScalarWhereInput
+    data: XOR<ExerciseMuscleGroupUpdateManyMutationInput, ExerciseMuscleGroupUncheckedUpdateManyWithoutMuscleGroupInput>
+  }
+
+  export type MuscleGroupCreateWithoutExerciseMuscleGroupInput = {
+    name: string
+  }
+
+  export type MuscleGroupUncheckedCreateWithoutExerciseMuscleGroupInput = {
+    id?: number
+    name: string
+  }
+
+  export type MuscleGroupCreateOrConnectWithoutExerciseMuscleGroupInput = {
+    where: MuscleGroupWhereUniqueInput
+    create: XOR<MuscleGroupCreateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedCreateWithoutExerciseMuscleGroupInput>
+  }
+
+  export type ExerciseCreateWithoutMuscleGroupsInput = {
+    name: string
+    user?: UserCreateNestedOneWithoutExercisesInput
+    workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
+  }
+
+  export type ExerciseUncheckedCreateWithoutMuscleGroupsInput = {
+    id?: number
+    userId?: number | null
+    name: string
+    workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
+  }
+
+  export type ExerciseCreateOrConnectWithoutMuscleGroupsInput = {
+    where: ExerciseWhereUniqueInput
+    create: XOR<ExerciseCreateWithoutMuscleGroupsInput, ExerciseUncheckedCreateWithoutMuscleGroupsInput>
+  }
+
+  export type MuscleGroupUpsertWithoutExerciseMuscleGroupInput = {
+    update: XOR<MuscleGroupUpdateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedUpdateWithoutExerciseMuscleGroupInput>
+    create: XOR<MuscleGroupCreateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedCreateWithoutExerciseMuscleGroupInput>
+    where?: MuscleGroupWhereInput
+  }
+
+  export type MuscleGroupUpdateToOneWithWhereWithoutExerciseMuscleGroupInput = {
+    where?: MuscleGroupWhereInput
+    data: XOR<MuscleGroupUpdateWithoutExerciseMuscleGroupInput, MuscleGroupUncheckedUpdateWithoutExerciseMuscleGroupInput>
+  }
+
+  export type MuscleGroupUpdateWithoutExerciseMuscleGroupInput = {
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type MuscleGroupUncheckedUpdateWithoutExerciseMuscleGroupInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ExerciseUpsertWithoutMuscleGroupsInput = {
+    update: XOR<ExerciseUpdateWithoutMuscleGroupsInput, ExerciseUncheckedUpdateWithoutMuscleGroupsInput>
+    create: XOR<ExerciseCreateWithoutMuscleGroupsInput, ExerciseUncheckedCreateWithoutMuscleGroupsInput>
+    where?: ExerciseWhereInput
+  }
+
+  export type ExerciseUpdateToOneWithWhereWithoutMuscleGroupsInput = {
+    where?: ExerciseWhereInput
+    data: XOR<ExerciseUpdateWithoutMuscleGroupsInput, ExerciseUncheckedUpdateWithoutMuscleGroupsInput>
+  }
+
+  export type ExerciseUpdateWithoutMuscleGroupsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    user?: UserUpdateOneWithoutExercisesNestedInput
+    workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
+  }
+
+  export type ExerciseUncheckedUpdateWithoutMuscleGroupsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
+  }
+
   export type WorkoutCreateManyUserInput = {
     id?: number
     date: Date | string
@@ -8388,7 +11082,6 @@ export namespace Prisma {
   export type ExerciseCreateManyUserInput = {
     id?: number
     name: string
-    category: string
   }
 
   export type WorkoutUpdateWithoutUserInput = {
@@ -8409,21 +11102,20 @@ export namespace Prisma {
 
   export type ExerciseUpdateWithoutUserInput = {
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
     workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
+    muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
   }
 
   export type ExerciseUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
     workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
+    muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
 
   export type ExerciseUncheckedUpdateManyWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
   }
 
   export type WorkoutExerciseCreateManyWorkoutInput = {
@@ -8452,6 +11144,11 @@ export namespace Prisma {
     workoutId: number
   }
 
+  export type ExerciseMuscleGroupCreateManyExerciseInput = {
+    isPrimary?: boolean
+    muscleGroupId: number
+  }
+
   export type WorkoutExerciseUpdateWithoutExerciseInput = {
     workout?: WorkoutUpdateOneRequiredWithoutWorkoutExercisesNestedInput
     sets?: SetUpdateManyWithoutWorkoutExerciseNestedInput
@@ -8466,6 +11163,21 @@ export namespace Prisma {
   export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
     id?: IntFieldUpdateOperationsInput | number
     workoutId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ExerciseMuscleGroupUpdateWithoutExerciseInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroup?: MuscleGroupUpdateOneRequiredWithoutExerciseMuscleGroupNestedInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateWithoutExerciseInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroupId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    muscleGroupId?: IntFieldUpdateOperationsInput | number
   }
 
   export type SetCreateManyWorkoutExerciseInput = {
@@ -8497,6 +11209,26 @@ export namespace Prisma {
     order?: IntFieldUpdateOperationsInput | number
     weight?: FloatFieldUpdateOperationsInput | number
     weight_unit?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ExerciseMuscleGroupCreateManyMuscleGroupInput = {
+    isPrimary?: boolean
+    exerciseId: number
+  }
+
+  export type ExerciseMuscleGroupUpdateWithoutMuscleGroupInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    exercise?: ExerciseUpdateOneRequiredWithoutMuscleGroupsNestedInput
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateWithoutMuscleGroupInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    exerciseId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ExerciseMuscleGroupUncheckedUpdateManyWithoutMuscleGroupInput = {
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    exerciseId?: IntFieldUpdateOperationsInput | number
   }
 
 

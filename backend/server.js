@@ -26,7 +26,7 @@ app.use("/api/workout-exercise/:workoutExerciseId/set", validateToken, require("
 app.use("/api/set", validateToken, require("./routes/setById"));
 app.use("/api/workout", validateToken, require("./routes/workout"));
 app.use("/api/user", require("./routes/user"));
-app.use("api/muscle-group", require("./routes/muscleGroup"));
+app.use("/api/muscle-group", require("./routes/muscleGroup"));
 app.use(errorHandler);
 
 
