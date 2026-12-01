@@ -48,7 +48,7 @@ const getExercises = asyncHandler(async (req, res) => {
 //@param {string} name - Name of new Exercise
 //@param { [{isPrimary: Boolean, muscleGroup: Int}] } muscleGroups - Muscle Group for new Exercise
 const createExercise = asyncHandler(async (req, res) => {
-    const { name, muscleGroups } = req.body;
+    const { name, muscleGroups, equipment } = req.body;
 
     if (!name || !Array.isArray(muscleGroups) || muscleGroups.length === 0) {
         res.status(400);
@@ -60,6 +60,7 @@ const createExercise = asyncHandler(async (req, res) => {
             data: {
                 name,
                 userId: req.user.id,
+                equipment: equipment || null,
                 muscleGroups: {
                     create: muscleGroups.map((mg) => ({
                         muscleGroupId: Number(mg.muscleGroupId),
@@ -123,7 +124,7 @@ const updateExercise = asyncHandler(async (req, res) => {
         throw new Error("Exercise not Found");
     }
 
-    const {name, muscleGroups} = req.body;
+    const { name, muscleGroups, equipment } = req.body;
 
     if (!name || !Array.isArray(muscleGroups) || muscleGroups.length === 0) {
         res.status(400);
@@ -138,6 +139,7 @@ const updateExercise = asyncHandler(async (req, res) => {
 
             data: { 
                 name,
+                ...(equipment && { equipment }),
                 muscleGroups: {
                     deleteMany: {}, // clears old links
 

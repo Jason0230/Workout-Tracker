@@ -32,6 +32,7 @@ model Exercise {
     userId      Int?        // null = default exercise all users have access
     user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
     name        String      
+    equipment   String?
     workoutExercises WorkoutExercise[]
     muscleGroups ExerciseMuscleGroup[]
 

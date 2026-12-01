@@ -139,7 +139,8 @@ exports.Prisma.WorkoutScalarFieldEnum = {
 exports.Prisma.ExerciseScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  name: 'name'
+  name: 'name',
+  equipment: 'equipment'
 };
 
 exports.Prisma.WorkoutExerciseScalarFieldEnum = {
@@ -186,7 +187,8 @@ exports.Prisma.UserOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.ExerciseOrderByRelevanceFieldEnum = {
-  name: 'name'
+  name: 'name',
+  equipment: 'equipment'
 };
 
 exports.Prisma.SetOrderByRelevanceFieldEnum = {

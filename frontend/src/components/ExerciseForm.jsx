@@ -4,6 +4,7 @@ import { getMuscleGroups } from "../api/muscleGroup";
 import { createExercise, updateExercise } from "../api/exercise";
 
 import "./ExerciseForm.css";
+import { EQUIPMENT_OPTIONS } from "../constants/equipment";
 
 // Form for creating/editing an Exercise 
 // initialExercise is for Editing
@@ -25,18 +26,23 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
 
     // Name of new/edited exercise
     const [name, setName] = useState(initialExercise?.name ?? "");
+
+    // Initialize from existing exercise when editing, or "" when creating
+    const [equipment, setEquipment] = useState(initialExercise?.equipment ?? "");
+
     // ids of muscle groups that are primary 
-    const [primaryIds, setPrimaryIds] = useState(
-        initialExercise?.muscleGroups
-        ?.filter((mg) => (mg.isPrimary))
-        .map((mg) => String(mg.muscleGroupId))
-        ?? [""]); //require one primary muscle group
+    const [primaryIds, setPrimaryIds] = useState(() => {
+    const existing = initialExercise?.muscleGroups
+        ?.filter((mg) => mg.isPrimary)
+        .map((mg) => String(mg.muscleGroupId));
+    return existing?.length ? existing : [""];
+    });
 
     const [secondaryIds, setSecondaryIds] = useState(
         initialExercise?.muscleGroups
         ?.filter((mg) => (!mg.isPrimary))
         .map((mg) => String(mg.muscleGroupId))
-        ?? []
+        ?? [""]
     );
 
     const [error, setError] = useState("");
@@ -78,12 +84,14 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
             ...validSecondary.map((id) => ({ muscleGroupId: Number(id), isPrimary: false })),
         ];
 
+        const equipmentPayload = equipment || null;
+
         setSubmitting(true);
 
         try {
             const saved = initialExercise 
-                ? await updateExercise(initialExercise.id, name.trim(), musclePayload)
-                : await createExercise(name.trim(), musclePayload);
+                ? await updateExercise(initialExercise.id, name.trim(), equipmentPayload, musclePayload)
+                : await createExercise(name.trim(), equipmentPayload, musclePayload);
 
             onSubmit?.(saved);
         } catch (err) {
@@ -94,7 +102,7 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="exerciseForm" onSubmit={handleSubmit}>
 
             <div className="exerciseFormHeader">
                 <label>
@@ -157,7 +165,7 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
 
             {/* Secondary Muscle Group */}
             <div className="secondaryMuscleGroupSection">
-                <label>Secondary Muscle Group</label>
+                <label>Secondary Muscle Group (Optional)</label>
                 {
                     secondaryIds.map((id, index) => (
                         <div className="secondarySelect" key={`secondary-${index}`}>
@@ -196,11 +204,31 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
                     onClick={() => setSecondaryIds((prev) => [...prev, ""])}
                     disabled={primaryIds.length + secondaryIds.length >= muscleGroups.length}
                     >Add Secondary</button>
+
             </div>
+
+             {/* Equipment Select */}
+             <div className="equipmentSelectSection">
+                <label>Equipment:</label>
+                <select value={equipment} onChange={(e) => setEquipment(e.target.value)}>
+                    <option value="">None / Unspecified</option>
+
+                    {EQUIPMENT_OPTIONS.map((eq)=> (
+                        <option key={eq} value={eq}>
+                            {eq}
+                        </option>
+                    ))}
+                </select>
+             </div>
+
             
             {error && <p role="alert">{error}</p>}
 
-            <button type="submit" disabled={submitting}>
+            <button 
+                type="submit" 
+                disabled={submitting}
+                className="createExerciseButton"
+                >
                 {submitting ? "Saving..." : initialExercise ? "Update Exercise" : "Create Exercise"}
             </button>
 

@@ -1,5 +1,5 @@
 
-form {
+.exerciseForm {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -32,3 +32,11 @@ form {
 .primarySelect select, .secondarySelect select, .exerciseFormHeader input {
     flex: 1;
 }
+
+.createExerciseButton {
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+

@@ -10,6 +10,8 @@ import ExerciseForm from "./ExerciseForm";
 
 import "./ExerciseList.css";
 
+import { EQUIPMENT_OPTIONS } from "../constants/equipment";
+
 // Body: Scrollable list of valid exercises based on the filter
 export default function ExerciseList({ onSubmit }) {
     // List of muscle groups from database
@@ -30,6 +32,8 @@ export default function ExerciseList({ onSubmit }) {
     const [primaryOnly, setPrimaryOnly] = useState(false);
     // 4. Filter by user created only
     const [customOnly, setCustomOnly] = useState(false);
+    // 5. Filter by Equipment
+    const [selectedEquipment, setSelectedEquipment] = useState("");
 
     const [exercises, setExercises] = useState([]);
 
@@ -61,7 +65,13 @@ export default function ExerciseList({ onSubmit }) {
                     (!primaryOnly || mg.isPrimary)
             );
 
-        return matchesSearch && matchesCustom && matchesMuscle;
+        const matchesEquipment = 
+            !selectedEquipment || 
+            (selectedEquipment === "none"
+            ? !ex.equipment
+            : ex.equipment === selectedEquipment);
+
+        return matchesSearch && matchesCustom && matchesMuscle && matchesEquipment;
     });
 
     // check if the selected id is visible, if not unselect it
@@ -72,67 +82,88 @@ export default function ExerciseList({ onSubmit }) {
         <div className="exerciseList">  
             {/* Contains Filters */}
             <div className="exerciseListHeader">
-                {/* search filter */}
-                <div className="searchFilter">
-                    <label htmlFor="searchFilterInput" className="searchFilterLabel">Search: </label>
-                    <input 
-                        id="searchFilterInput"
-                        type="text" 
-                        className="searchFilterInput"
-                        value={search}
-                        onChange={(e) => {
-                            setSearch(e.target.value);
-                            
-                        }}
-                    />
-                </div>
-                
 
-                {/* Muscle Group */}
-                <div className="muscleGroupFilter">
-                    <label htmlFor="muscleGroupSelect">Filter by: </label>
-                    <select 
-                        value={selectedMuscleId} 
-                        className="muscleGroupSelect"
-                        onChange={(e) => {
-                            setSelectedMuscleId(e.target.value)
-                            if (!e.target.value) setPrimaryOnly(false);
-                        }}
-                    >
-                        <option value="">All Muscle Groups</option>
-                        {muscleGroups.map((mg) => (
-                            <option 
-                                key={mg.id} 
-                                value={mg.id}>
-                                    {mg.name}
-                            </option>
-                        ))}
-                    </select>
-                </div>
-                
-                <div className="checkboxContainer">
-                    {/* Primary Only */}
-                    <label>
-                        <input
-                            type="checkbox"
-                            className="checkbox"
-                            checked={primaryOnly}
-                            disabled={!selectedMuscleId}
-                            onChange={(e) => setPrimaryOnly(e.target.checked)}
+                <label>Filter:</label>
+
+                <div className="filterOptions">
+                    {/* search filter */}
+                    <div className="searchFilter">
+                        <input 
+                            id="searchFilterInput"
+                            placeholder="Search"
+                            type="text" 
+                            className="searchFilterInput"
+                            value={search}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                
+                            }}
                         />
-                        Primary only
-                    </label>
+                    </div>
                     
-                    {/* Custom exercises toggle */}
-                    <label>
-                        <input
-                            type="checkbox"
-                            className="checkbox"
-                            checked={customOnly}
-                            onChange={(e) => setCustomOnly(e.target.checked)}
-                        />
-                        Created Exercises
-                    </label>
+
+                    {/* Muscle Group Filter */}
+                    <div className="muscleGroupFilter">
+                        <select 
+                            value={selectedMuscleId} 
+                            className="muscleGroupSelect"
+                            onChange={(e) => {
+                                setSelectedMuscleId(e.target.value)
+                                if (!e.target.value) setPrimaryOnly(false);
+                            }}
+                        >
+                            <option value="">All Muscle Groups</option>
+                            {muscleGroups.map((mg) => (
+                                <option 
+                                    key={mg.id} 
+                                    value={mg.id}>
+                                        {mg.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    
+                    <div className="checkboxContainer">
+                        {/* Primary Only */}
+                        <label>
+                            <input
+                                type="checkbox"
+                                className="checkbox"
+                                checked={primaryOnly}
+                                disabled={!selectedMuscleId}
+                                onChange={(e) => setPrimaryOnly(e.target.checked)}
+                            />
+                            Primary only
+                        </label>
+                        
+                        {/* Custom exercises toggle */}
+                        <label>
+                            <input
+                                type="checkbox"
+                                className="checkbox"
+                                checked={customOnly}
+                                onChange={(e) => setCustomOnly(e.target.checked)}
+                            />
+                            Created Exercises
+                        </label>
+
+                    </div>
+
+                    {/* Equipment Filter */}
+                    <div className="equipmentFilter">
+                        <select value={selectedEquipment} onChange={(e) => setSelectedEquipment(e.target.value)}>
+                            <option value="">All Equipment</option>
+
+                            {EQUIPMENT_OPTIONS.map((eq) => (
+                                <option key={eq} value={eq}>
+                                    {eq}
+                                </option>
+                            ))}
+
+                            <option value="none">None / Unspecified</option>
+
+                        </select>
+                    </div>
 
                 </div>
             </div>

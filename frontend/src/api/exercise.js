@@ -11,13 +11,13 @@ export const getExercises = ({ muscleGroupId, primaryOnly } = {}) => {
 }
 
 // POST /api/exercise
-export const createExercise = (name, muscleGroups) => apiFetch("/exercise", { method: "POST", body: JSON.stringify({name, muscleGroups})});
+export const createExercise = (name, equipment, muscleGroups) => apiFetch("/exercise", { method: "POST", body: JSON.stringify({name, equipment, muscleGroups})});
 
 // GET /api/exercise/:id
 export const getExercise = (id) => apiFetch(`/exercise/${id}`);
 
 // PUT /api/exercise/:id
-export const updateExercise = (id, name, muscleGroups) => apiFetch(`/exercise/${id}`, { method: "PUT", body: JSON.stringify({name, muscleGroups}) });
+export const updateExercise = (id, name, equipment, muscleGroups) => apiFetch(`/exercise/${id}`, { method: "PUT", body: JSON.stringify({name, equipment, muscleGroups}) });
 
 // DELETE /api/exercise/:id
 export const deleteExercise = (id) => apiFetch(`/exercise/${id}`, { method: "DELETE" });

@@ -3552,18 +3552,21 @@ export namespace Prisma {
     id: number | null
     userId: number | null
     name: string | null
+    equipment: string | null
   }
 
   export type ExerciseMaxAggregateOutputType = {
     id: number | null
     userId: number | null
     name: string | null
+    equipment: string | null
   }
 
   export type ExerciseCountAggregateOutputType = {
     id: number
     userId: number
     name: number
+    equipment: number
     _all: number
   }
 
@@ -3582,18 +3585,21 @@ export namespace Prisma {
     id?: true
     userId?: true
     name?: true
+    equipment?: true
   }
 
   export type ExerciseMaxAggregateInputType = {
     id?: true
     userId?: true
     name?: true
+    equipment?: true
   }
 
   export type ExerciseCountAggregateInputType = {
     id?: true
     userId?: true
     name?: true
+    equipment?: true
     _all?: true
   }
 
@@ -3687,6 +3693,7 @@ export namespace Prisma {
     id: number
     userId: number | null
     name: string
+    equipment: string | null
     _count: ExerciseCountAggregateOutputType | null
     _avg: ExerciseAvgAggregateOutputType | null
     _sum: ExerciseSumAggregateOutputType | null
@@ -3712,6 +3719,7 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     name?: boolean
+    equipment?: boolean
     user?: boolean | Exercise$userArgs<ExtArgs>
     workoutExercises?: boolean | Exercise$workoutExercisesArgs<ExtArgs>
     muscleGroups?: boolean | Exercise$muscleGroupsArgs<ExtArgs>
@@ -3724,9 +3732,10 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     name?: boolean
+    equipment?: boolean
   }
 
-  export type ExerciseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name", ExtArgs["result"]["exercise"]>
+  export type ExerciseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "equipment", ExtArgs["result"]["exercise"]>
   export type ExerciseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Exercise$userArgs<ExtArgs>
     workoutExercises?: boolean | Exercise$workoutExercisesArgs<ExtArgs>
@@ -3745,6 +3754,7 @@ export namespace Prisma {
       id: number
       userId: number | null
       name: string
+      equipment: string | null
     }, ExtArgs["result"]["exercise"]>
     composites: {}
   }
@@ -4120,6 +4130,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Exercise", 'Int'>
     readonly userId: FieldRef<"Exercise", 'Int'>
     readonly name: FieldRef<"Exercise", 'String'>
+    readonly equipment: FieldRef<"Exercise", 'String'>
   }
     
 
@@ -8464,7 +8475,8 @@ export namespace Prisma {
   export const ExerciseScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
-    name: 'name'
+    name: 'name',
+    equipment: 'equipment'
   };
 
   export type ExerciseScalarFieldEnum = (typeof ExerciseScalarFieldEnum)[keyof typeof ExerciseScalarFieldEnum]
@@ -8535,7 +8547,8 @@ export namespace Prisma {
 
 
   export const ExerciseOrderByRelevanceFieldEnum: {
-    name: 'name'
+    name: 'name',
+    equipment: 'equipment'
   };
 
   export type ExerciseOrderByRelevanceFieldEnum = (typeof ExerciseOrderByRelevanceFieldEnum)[keyof typeof ExerciseOrderByRelevanceFieldEnum]
@@ -8721,6 +8734,7 @@ export namespace Prisma {
     id?: IntFilter<"Exercise"> | number
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
+    equipment?: StringNullableFilter<"Exercise"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     workoutExercises?: WorkoutExerciseListRelationFilter
     muscleGroups?: ExerciseMuscleGroupListRelationFilter
@@ -8730,6 +8744,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
     name?: SortOrder
+    equipment?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
     workoutExercises?: WorkoutExerciseOrderByRelationAggregateInput
     muscleGroups?: ExerciseMuscleGroupOrderByRelationAggregateInput
@@ -8744,6 +8759,7 @@ export namespace Prisma {
     NOT?: ExerciseWhereInput | ExerciseWhereInput[]
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
+    equipment?: StringNullableFilter<"Exercise"> | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     workoutExercises?: WorkoutExerciseListRelationFilter
     muscleGroups?: ExerciseMuscleGroupListRelationFilter
@@ -8753,6 +8769,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrderInput | SortOrder
     name?: SortOrder
+    equipment?: SortOrderInput | SortOrder
     _count?: ExerciseCountOrderByAggregateInput
     _avg?: ExerciseAvgOrderByAggregateInput
     _max?: ExerciseMaxOrderByAggregateInput
@@ -8767,6 +8784,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Exercise"> | number
     userId?: IntNullableWithAggregatesFilter<"Exercise"> | number | null
     name?: StringWithAggregatesFilter<"Exercise"> | string
+    equipment?: StringNullableWithAggregatesFilter<"Exercise"> | string | null
   }
 
   export type WorkoutExerciseWhereInput = {
@@ -9091,6 +9109,7 @@ export namespace Prisma {
 
   export type ExerciseCreateInput = {
     name: string
+    equipment?: string | null
     user?: UserCreateNestedOneWithoutExercisesInput
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
     muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
@@ -9100,12 +9119,14 @@ export namespace Prisma {
     id?: number
     userId?: number | null
     name: string
+    equipment?: string | null
     workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
     muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
 
   export type ExerciseUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     user?: UserUpdateOneWithoutExercisesNestedInput
     workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
     muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
@@ -9115,6 +9136,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
     muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
@@ -9123,16 +9145,19 @@ export namespace Prisma {
     id?: number
     userId?: number | null
     name: string
+    equipment?: string | null
   }
 
   export type ExerciseUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ExerciseUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WorkoutExerciseCreateInput = {
@@ -9580,6 +9605,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
+    equipment?: SortOrder
   }
 
   export type ExerciseAvgOrderByAggregateInput = {
@@ -9591,12 +9617,14 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
+    equipment?: SortOrder
   }
 
   export type ExerciseMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     name?: SortOrder
+    equipment?: SortOrder
   }
 
   export type ExerciseSumOrderByAggregateInput = {
@@ -10484,6 +10512,7 @@ export namespace Prisma {
 
   export type ExerciseCreateWithoutUserInput = {
     name: string
+    equipment?: string | null
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
     muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
   }
@@ -10491,6 +10520,7 @@ export namespace Prisma {
   export type ExerciseUncheckedCreateWithoutUserInput = {
     id?: number
     name: string
+    equipment?: string | null
     workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
     muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
@@ -10553,6 +10583,7 @@ export namespace Prisma {
     id?: IntFilter<"Exercise"> | number
     userId?: IntNullableFilter<"Exercise"> | number | null
     name?: StringFilter<"Exercise"> | string
+    equipment?: StringNullableFilter<"Exercise"> | string | null
   }
 
   export type UserCreateWithoutWorkoutsInput = {
@@ -10809,6 +10840,7 @@ export namespace Prisma {
 
   export type ExerciseCreateWithoutWorkoutExercisesInput = {
     name: string
+    equipment?: string | null
     user?: UserCreateNestedOneWithoutExercisesInput
     muscleGroups?: ExerciseMuscleGroupCreateNestedManyWithoutExerciseInput
   }
@@ -10817,6 +10849,7 @@ export namespace Prisma {
     id?: number
     userId?: number | null
     name: string
+    equipment?: string | null
     muscleGroups?: ExerciseMuscleGroupUncheckedCreateNestedManyWithoutExerciseInput
   }
 
@@ -10885,6 +10918,7 @@ export namespace Prisma {
 
   export type ExerciseUpdateWithoutWorkoutExercisesInput = {
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     user?: UserUpdateOneWithoutExercisesNestedInput
     muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
   }
@@ -10893,6 +10927,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
 
@@ -11014,6 +11049,7 @@ export namespace Prisma {
 
   export type ExerciseCreateWithoutMuscleGroupsInput = {
     name: string
+    equipment?: string | null
     user?: UserCreateNestedOneWithoutExercisesInput
     workoutExercises?: WorkoutExerciseCreateNestedManyWithoutExerciseInput
   }
@@ -11022,6 +11058,7 @@ export namespace Prisma {
     id?: number
     userId?: number | null
     name: string
+    equipment?: string | null
     workoutExercises?: WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
   }
 
@@ -11063,6 +11100,7 @@ export namespace Prisma {
 
   export type ExerciseUpdateWithoutMuscleGroupsInput = {
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     user?: UserUpdateOneWithoutExercisesNestedInput
     workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
   }
@@ -11071,6 +11109,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     userId?: NullableIntFieldUpdateOperationsInput | number | null
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
   }
 
@@ -11082,6 +11121,7 @@ export namespace Prisma {
   export type ExerciseCreateManyUserInput = {
     id?: number
     name: string
+    equipment?: string | null
   }
 
   export type WorkoutUpdateWithoutUserInput = {
@@ -11102,6 +11142,7 @@ export namespace Prisma {
 
   export type ExerciseUpdateWithoutUserInput = {
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     workoutExercises?: WorkoutExerciseUpdateManyWithoutExerciseNestedInput
     muscleGroups?: ExerciseMuscleGroupUpdateManyWithoutExerciseNestedInput
   }
@@ -11109,6 +11150,7 @@ export namespace Prisma {
   export type ExerciseUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
     workoutExercises?: WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
     muscleGroups?: ExerciseMuscleGroupUncheckedUpdateManyWithoutExerciseNestedInput
   }
@@ -11116,6 +11158,7 @@ export namespace Prisma {
   export type ExerciseUncheckedUpdateManyWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+    equipment?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WorkoutExerciseCreateManyWorkoutInput = {
