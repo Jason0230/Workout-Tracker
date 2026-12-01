@@ -8,7 +8,6 @@ const cors = require("cors");
 
 const port = process.env.PORT;
 
-console.log(process.env);
 
 app.use(cors({
     origin: process.env.FRONTEND_URL,
@@ -28,7 +27,6 @@ app.use("/api/workout", validateToken, require("./routes/workout"));
 app.use("/api/user", require("./routes/user"));
 app.use("/api/muscle-group", require("./routes/muscleGroup"));
 app.use(errorHandler);
-
 
 
 app.listen(port, () => {

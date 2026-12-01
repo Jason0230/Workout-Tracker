@@ -5,7 +5,7 @@
 # backend
 backend/node_modules/
 
-backend/generated/prisma
+backend/generated/
 backend/.env
 backend/.env.local
 
