@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { getMuscleGroups } from "../api/muscleGroup";
 import { createExercise, updateExercise } from "../api/exercise";
 
+import "./ExerciseForm.css";
+
 // Form for creating/editing an Exercise 
 // initialExercise is for Editing
 
@@ -94,22 +96,24 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
     return (
         <form onSubmit={handleSubmit}>
 
-            <label>
-                Exercise Name: 
+            <div className="exerciseFormHeader">
+                <label>
+                    Exercise Name:
+                </label>
                 <input 
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-            </label>
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+            </div>
 
             {/* Primary Muscle Group */}
-            <div>
+            <div className="primaryMuscleGroupSection">
                 <label>Primary Muscle Group</label>
                 {
                     primaryIds.map((id, index) => (
-                        <div key={`primary-${index}`}>
+                        <div className="primarySelect" key={`primary-${index}`}>
                             <select
                                 value={id}
                                 onChange={(e) => updateList(setPrimaryIds, index, e.target.value)}
@@ -146,17 +150,17 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
                     className="addPrimary"
                     onClick={() => setPrimaryIds((prev) => [...prev, ""])}
                     disabled={primaryIds.length + secondaryIds.length >= muscleGroups.length}
-                    >+</button>
+                    >Add Primary</button>
             </div>
 
 
 
             {/* Secondary Muscle Group */}
-            <div>
+            <div className="secondaryMuscleGroupSection">
                 <label>Secondary Muscle Group</label>
                 {
                     secondaryIds.map((id, index) => (
-                        <div key={`secondary-${index}`}>
+                        <div className="secondarySelect" key={`secondary-${index}`}>
                             <select
                                 value={id}
                                 onChange={(e) => updateList(setSecondaryIds, index, e.target.value)}
@@ -185,13 +189,13 @@ export default function ExerciseForm( { initialExercise=null, onSubmit } ) {
                     ))
                 }
 
-                {/* Add primary button */}
+                {/* Add secondary button */}
                 <button 
                     type="button"
                     className="addSecondary"
                     onClick={() => setSecondaryIds((prev) => [...prev, ""])}
                     disabled={primaryIds.length + secondaryIds.length >= muscleGroups.length}
-                    >+</button>
+                    >Add Secondary</button>
             </div>
             
             {error && <p role="alert">{error}</p>}

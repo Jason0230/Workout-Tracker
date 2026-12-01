@@ -1,0 +1,34 @@
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.exerciseFormHeader {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.primaryMuscleGroupSection, .secondaryMuscleGroupSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.primarySelect, .secondarySelect {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 5px;
+}
+
+.primarySelect select, .secondarySelect select, .exerciseFormHeader input {
+    flex: 1;
+}
