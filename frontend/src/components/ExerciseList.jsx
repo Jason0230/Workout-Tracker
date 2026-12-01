@@ -144,7 +144,7 @@ export default function ExerciseList({ onSubmit }) {
                                 checked={customOnly}
                                 onChange={(e) => setCustomOnly(e.target.checked)}
                             />
-                            Created Exercises
+                            Custom Exercises
                         </label>
 
                     </div>

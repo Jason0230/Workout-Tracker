@@ -20,6 +20,15 @@ const OLD_TO_NEW_NAME = {
   "Lateral Raise"         :     "Side Lateral Raise",
 }
 
+const EQUIPMENT_MAP = {
+  barbell: "Barbell",
+  dumbbell: "Dumbbell",
+  cable: "Cable",
+  machine: "Machine",
+  "body only": "Bodyweight",
+  kettlebells: "Kettlebell",
+  "e-z curl bar": "EZ-Bar",
+};
 
 
 const SUPPORTED_MUSCLE_GROUPS = [
@@ -198,15 +207,13 @@ const curated = deduplicateByBaseName(filtered).map((ex) => {
       }
       return {
         name: ex.name,
+        equipment: EQUIPMENT_MAP[ex.equipment] ?? null,
         muscles: Array.from(muscleMap.entries()).map(([name, isPrimary]) => ({
           name,
           isPrimary,
+        
         })),
 }});
-
-console.dir(curated.map((ex) => ex.name), { maxArrayLength: null });
-console.log(curated.length);
-
 
 async function main() {
   const exercises = filtered;
@@ -258,6 +265,7 @@ async function main() {
       await prisma.exercise.update({
         where: { id: existing.id },
         data: {
+          equipment: ex.equipment,
           muscleGroups: {
             deleteMany: {},      // replaces muscle links on this exercise only
             create: muscleLinks,
@@ -270,6 +278,7 @@ async function main() {
       await prisma.exercise.create({
         data: {
           name: ex.name,
+          equipment: ex.equipment,
           userId: null,
           muscleGroups: { create: muscleLinks },
         },
