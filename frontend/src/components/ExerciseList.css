@@ -61,12 +61,17 @@
     align-items: center;
     width: 100%;
     min-height: 0;
-    max-height: 20vh;
+    height: 20vh;
     overflow-y: auto;
     padding-top: 5px;
     border: 2px solid white;
     border-radius: 10px;   
     box-sizing: border-box;
+}
+
+.emptyState {
+    height: 20vh;
+    margin: 10px;
 }
 
 .exerciseItem  {
