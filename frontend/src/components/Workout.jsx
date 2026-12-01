@@ -117,7 +117,6 @@ export default function WorkoutPanel( { date, onEdit, onDelete, workoutId, handl
                         <li key={e.id}>  
                             <ExercisePanel 
                                 name={e.exercise.name} 
-                                category={e.exercise.category} 
                                 onDelete={() => handleDeleteExercise(e.id)}
                                 onEdit={() => setEditingExercise(e)}
                                 exerciseId={e.id}

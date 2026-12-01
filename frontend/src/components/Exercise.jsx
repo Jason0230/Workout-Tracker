@@ -13,7 +13,7 @@ import ActionMenu from "./ActionMenu";
     
     Adding new set
 */
-export default function ExercisePanel( { name, category, onDelete, onEdit, exerciseId, isCollapsed, onToggle } ) {
+export default function ExercisePanel( { name, onDelete, onEdit, exerciseId, isCollapsed, onToggle } ) {
 
     const [sets, setSets] = useState([]);
 
@@ -78,7 +78,7 @@ export default function ExercisePanel( { name, category, onDelete, onEdit, exerc
                     }}>
                     
                     <span>{isExpanded ? "▼" : "▶"}</span>
-                    <label className="exercisePanelLabel"> Exercise: {name}, Category: {category}</label>
+                    <label className="exercisePanelLabel">{name}</label>
                 </button>
                 <ActionMenu onEdit={onEdit} onDelete={onDelete}/>
             </div>
