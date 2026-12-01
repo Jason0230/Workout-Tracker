@@ -3,7 +3,6 @@
 ## [Unreleased]
 
 ### TODO, Now 
-- [ ] Seed Exercises based on new system, 149 new exercises, with 17 different muscle groups
 - [ ] css for disabled buttons
 - [ ] Added Exercise should be alphabetical order 
 
@@ -22,9 +21,20 @@
 - Added new UI for selecting, adding, editing exercises, to allow filtering and better user experience
 
 
-## [v1.1.0] - In development
-- Changed Exercises to include Muscle Group instead of Category
-- Added New Exercise Form and Exercise Create Form
+## [v1.1.0] - 2026-12-01
+### Added
+- **Muscle Groups schema & API:** Added the `MuscleGroup` model, join table for primary/secondary muscle tagging, and the `GET /api/muscle-groups` endpoint.
+- **Equipment field** (`equipment String?`) on the `Exercise` Prisma model.
+- **17 standardized muscle groups** with primary and secondary muscle tagging across seeded exercises.
+- **191 default exercises** pulled from https://github.com/yuhonas/free-exercise-db/tree/main filtered down. 
+- **Curated exercise seed script** (`seed.js`) powered by `free-exercise-db` with keyword filtering, base-name deduplication, and equipment normalization.
+- **New Exercise Selection Screen** which includes filtering by name, muscle group, and equipment to navigate to desired exercises
+- **New Exercise Creation Screen**, to incorporate the new equipment and muscle fields.
+
+
+### Changed
+- **Idempotent seeding:** `seed.js` now renames legacy default exercises in place and updates muscle/equipment links without breaking historical workout foreign keys.
+- **Exercise API (`POST /api/exercise`, `PUT /api/exercise/:id`):** Updated controllers to accept and persist `equipment` and `muscleGroups`, preserving existing `equipment` values when omitted on update.
 
 ## [v1.0.1] - 2026-11-28
 - Fixed Not being able to use Demo Users due to model issues
