@@ -140,6 +140,7 @@ export default function WorkoutPanel( { date, onEdit, onDelete, workoutId, handl
             <Modal isOpen={!!editingExercise} title={"Edit Exercise"} onClose={() => setEditingExercise(null)}>
                 {editingExercise && (
                 <ExerciseList
+                    initialExercise={ editingExercise.exercise }
                     onSubmit={ handleEditExercise }
                     />)}
             </Modal>

@@ -13,12 +13,12 @@ import "./ExerciseList.css";
 import { EQUIPMENT_OPTIONS } from "../constants/equipment";
 
 // Body: Scrollable list of valid exercises based on the filter
-export default function ExerciseList({ onSubmit }) {
+export default function ExerciseList({ onSubmit, initialExercise = null }) {
     // List of muscle groups from database
     const [muscleGroups, setMuscleGroups] = useState([]);
 
     // The id of the exercise that was selected
-    const [selectedId, setSelectedId] = useState(null);
+    const [selectedId, setSelectedId] = useState(initialExercise?.id ?? null);
 
     // create modal visiblity state boolean 
     const [createModalVisible, setCreateModalVisible] = useState(false);
@@ -218,7 +218,7 @@ export default function ExerciseList({ onSubmit }) {
                         setSelectedId(null);
                     }}
                 >
-                    Add Exercise
+                    {!!initialExercise ? "Edit Exercise" : "Add Exercise"}
                 </button>
 
                 {/* Create new Exercise Button */}

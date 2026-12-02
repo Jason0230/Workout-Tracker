@@ -19,9 +19,8 @@
 
 ## [v1.1.1] - In Development
 - Added 0.5 opacity to disabled buttons for easy visibility
-- [ ] Make it more clear what Exercise is selected
-- [ ] Edit Exercise still says, Add Exercise on the bottom
-
+- Make it more clear what Exercise is selected
+- Fixed Edit Exercise List still saying Add Exercise instead of Edit Exercise
 
 ## [v1.1.0] - 2026-12-01
 ### Added
