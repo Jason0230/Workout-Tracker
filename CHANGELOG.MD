@@ -3,9 +3,6 @@
 ## [Unreleased]
 
 ### TODO, Now 
-- [ ] Added Exercise should be alphabetical order 
-- [ ] Add Wrist Curls 
-
 
 ### TODO Future, Ordered by Priority
 - [ ] Navigation Bar on Top
@@ -17,12 +14,14 @@
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
 
-## [v1.1.1] - In Development
+## [v1.1.1] - 2026-12-02 - Bug Fixes, and UI Clarity Updates
 - Added 0.5 opacity to disabled buttons for easy visibility
 - Make it more clear what Exercise is selected
 - Fixed Edit Exercise List still saying Add Exercise instead of Edit Exercise
+- Creating Exercise is shown in alphabetical order in Exercise List
+- Added wrist curl exercises as default exercises
 
-## [v1.1.0] - 2026-12-01
+## [v1.1.0] - 2026-12-01 - Exercise Library, Muscle Groups & Equipment
 ### Added
 - **Muscle Groups schema & API:** Added the `MuscleGroup` model, join table for primary/secondary muscle tagging, and the `GET /api/muscle-groups` endpoint.
 - **Equipment field** (`equipment String?`) on the `Exercise` Prisma model.
@@ -37,9 +36,9 @@
 - **Idempotent seeding:** `seed.js` now renames legacy default exercises in place and updates muscle/equipment links without breaking historical workout foreign keys.
 - **Exercise API (`POST /api/exercise`, `PUT /api/exercise/:id`):** Updated controllers to accept and persist `equipment` and `muscleGroups`, preserving existing `equipment` values when omitted on update.
 
-## [v1.0.1] - 2026-11-28
+## [v1.0.1] - 2026-11-28 - Bug Fixes of inital Launch
 - Fixed Not being able to use Demo Users due to model issues
 - Added being redirected to workout log page, when already logged in
 
-## [v1.0.0] - 2026-11-27
+## [v1.0.0] - 2026-11-27 - Inital Launch
 - Initial production release on Vercel and Railway
