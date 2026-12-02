@@ -123,6 +123,9 @@ const KEYWORDS = [
   "leg raise",
   "russian twist",
   "sit-up",
+
+  // Forearms
+  "wrist curl"
 ];
 
 const ALLOWED_CATEGORIES = new Set(["strength", "powerlifting"]);
@@ -137,7 +140,7 @@ const ALLOWED_EQUIPMENT = new Set([
     null, // some bodyweight exercises have null equipment
 ]);
 
-const NOISE_REGEX = /bosu|band|chain|board|stability ball|exercise ball|medicine ball|palms-in|palms-out|palms-down|palms-up|behind the neck|neck|wrist|twist|floor|bench-dips|kettlebell|3\/4|Wide-Grip/i;
+const NOISE_REGEX = /bosu|band|chain|board|stability ball|exercise ball|medicine ball|palms-in|palms-out|behind the neck|neck|twist|floor|bench-dips|kettlebell|3\/4|Wide-Grip/i;
 
 const filtered = raw.filter((ex) => {
     const nameLower = ex.name.toLowerCase();
