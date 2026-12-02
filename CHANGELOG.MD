@@ -6,6 +6,7 @@
 - [ ] Edit Exercise still says, Add Exercise on the bottom
 - [ ] Added Exercise should be alphabetical order 
 - [ ] Make it more clear what Exercise is selected
+- [ ] Add Wrist Curls 
 
 
 ### TODO Future, Ordered by Priority
@@ -18,7 +19,7 @@
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
 
-## [v1.1.1] - In Developement
+## [v1.1.1] - In Development
 - Added 0.5 opacity to disabled buttons for easy visibility
 
 
