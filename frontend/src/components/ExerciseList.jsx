@@ -78,6 +78,8 @@ export default function ExerciseList({ onSubmit }) {
     const isSelectionVisible = filteredExercises.some((ex) => ex.id === selectedId);
     const activeSelectedId = isSelectionVisible ? selectedId : null;
 
+    const exerciseMap = new Map(exercises.map(ex => [ex.id, ex.name]));
+
     return (
         <div className="exerciseList">  
             {/* Contains Filters */}
@@ -199,6 +201,13 @@ export default function ExerciseList({ onSubmit }) {
             </div>
 
             <div className="exerciseListFooter">
+
+                {/* Display selected exercise for better display */}
+                {activeSelectedId && 
+                <label>Selected: {exerciseMap.get(selectedId)}</label>
+                }
+                
+
                 {/* Submit Button */}
                 <button
                     className="submitButton"
