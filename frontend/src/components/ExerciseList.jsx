@@ -44,7 +44,11 @@ export default function ExerciseList({ onSubmit, initialExercise = null }) {
 
     const handleExerciseCreated = (newExercise) => {
         console.log("Created exercise:", newExercise);
-        setExercises((prev) => [...prev, newExercise]);
+        setExercises((prev) =>
+                [...prev, newExercise].sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                )
+            );
         setSelectedId(newExercise.id); // auto-select the new exercise
         setCreateModalVisible(false);
     };

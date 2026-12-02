@@ -51,7 +51,7 @@ export default function WorkoutPanel( { date, onEdit, onDelete, workoutId, handl
 
             const createdExercise = await addExerciseToWorkout(workoutId, { exerciseId });
             await createSet(createdExercise.id, { reps: 0, weight: 0, weight_unit: "lb" } );
-            setExercises([...exercises, createdExercise]);
+            setExercises((prev) => [...prev, createdExercise]);
             setCreateModalIsOpen(false);
         }
         catch (err) {
