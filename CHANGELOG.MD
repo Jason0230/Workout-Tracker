@@ -3,22 +3,23 @@
 ## [Unreleased]
 
 ### TODO, Now 
-- [ ] css for disabled buttons
+- [ ] Edit Exercise still says, Add Exercise on the bottom
 - [ ] Added Exercise should be alphabetical order 
+- [ ] Make it more clear what Exercise is selected
 
 
 ### TODO Future, Ordered by Priority
 - [ ] Navigation Bar on Top
+- [ ] A way to edit custom exercises
 - [ ] Overhaul Login Page
 - [ ] Overhaul Register Page
-- [ ] Add workout history charts
+- [ ] Add workout history charts (volumne)
 - [ ] Add rest timer between sets
+- [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
 
-### Added / Fixed
-- Added a way to add Muscle Groups to Exercises
-- Removed Category from Exercises, Muscle Group is the replacement
-- Added new UI for selecting, adding, editing exercises, to allow filtering and better user experience
+## [v1.1.1] - In Developement
+- Added 0.5 opacity to disabled buttons for easy visibility
 
 
 ## [v1.1.0] - 2026-12-01
