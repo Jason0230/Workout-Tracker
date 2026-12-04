@@ -216,7 +216,7 @@ const refreshToken = asyncHandler(async (req, res) => {
 
     if (!cookies?.jwt) {
         res.status(401);
-        throw new Error("No refresh token provided")
+        throw new Error("No refresh token provided");
     }
 
     const incomingRefreshToken = cookies.jwt;
@@ -226,56 +226,70 @@ const refreshToken = asyncHandler(async (req, res) => {
     );
 
     if (!user) {
-        jwt.verify(incomingRefreshToken, process.env.JWT_REFRESH_SECRET, async (err, decoded) => {
-            if (err) {
-                // token is garbage/expired and not tied to anyone — nothing more to do
-                res.status(403);
-                throw new Error("Invalid refresh token");
-            }
+        let decodedToken;
 
-            // Token was valid/signed correctly but not found in DB → REUSE DETECTED.
-            // Someone used an old, already-rotated-out token. Revoke that user's session entirely.
-            await prisma.user.update({
-                where: { id: decoded.id },
+        try {
+            decodedToken = jwt.verify(incomingRefreshToken, process.env.JWT_REFRESH_SECRET);
+
+        }
+        catch (err) {
+            //Token is garbage/expired and not tied to anyone
+            res.status(403);
+            throw new Error("Invalid refresh token");
+        }
+
+        await prisma.user.update({
+                where: { id: decodedToken.id },
                 data: { refreshToken: null },
+            });
+
+            res.clearCookie("jwt", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production",
             });
 
             res.status(403);
             throw new Error("Refresh token reuse detected — session revoked");
-        });
-        return;
     }
 
-    jwt.verify(incomingRefreshToken, process.env.JWT_REFRESH_SECRET, async (err, decoded) => {
-        if (err || user.id !== decoded.id) {
-            res.status(403);
-            throw new Error("Invalid or expired refresh token");
-        }
+    let decodedToken;
 
-        const newAccessToken = jwt.sign(
+    try {
+        decodedToken = jwt.verify(incomingRefreshToken, process.env.JWT_REFRESH_SECRET);
+    } catch (err) {
+        res.status(403);
+        throw new Error("Invalid or expired refresh token");
+    }
+
+    if (user.id !== decodedToken.id) {
+        res.status(403);
+        throw new Error("Invalid or expired refresh token");
+    }
+
+    const newAccessToken = jwt.sign(
             { user: { id: user.id, username: user.username, email: user.email } },
             process.env.JWT_SECRET,
             { expiresIn: "15m" }
         );
 
-        const newRefreshToken = jwt.sign(
-            { id: user.id },
-            process.env.JWT_REFRESH_SECRET,
-            { expiresIn: "7d" }
-        );
+    const newRefreshToken = jwt.sign(
+        { id: user.id },
+        process.env.JWT_REFRESH_SECRET,
+        { expiresIn: "7d" }
+    );
 
-        // set the first refresh token
-        await prisma.user.update({ where: { id: user.id }, data: { refreshToken: newRefreshToken } });
+    // set the first refresh token
+    await prisma.user.update({ where: { id: user.id }, data: { refreshToken: newRefreshToken } });
 
-        res.cookie("jwt", newRefreshToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: process.env.NODE_ENV === "production",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-        });
-
-        res.status(200).json({ accessToken: newAccessToken });
+    res.cookie("jwt", newRefreshToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production",
+        maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+
+    res.status(200).json({ accessToken: newAccessToken });
 });
 
 //@desc Log outs a User
