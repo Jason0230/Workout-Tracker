@@ -14,6 +14,7 @@
   --border-focus: #778DA9;                    /* Full opacity for focus */
 
   --error: #fca5a5;
+  --danger: #d74338;
 }
 
 *, *::before, *::after {

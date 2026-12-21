@@ -104,6 +104,7 @@ export default function Login() {
                         />
                         
                     </div>
+                    
                     <p>{emailError === "" ? "\u00A0" : emailError}</p>
                     
                     <div className={`auth-field ${passwordError !== "" ? "error-field" : ""}`} >

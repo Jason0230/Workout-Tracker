@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import "./ActionMenu.css";
+import { IconDots } from '@tabler/icons-react';
 
 export default function ActionMenu({ onEdit, onDelete }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -26,7 +27,7 @@ export default function ActionMenu({ onEdit, onDelete }) {
                 e.stopPropagation(); // prevents toggling a collapsible header
                 setIsOpen((prev) => !prev);
                 }}
-                >⋮</button>
+                ><IconDots/></button>
 
             {isOpen && (
                 <div className="menuDropdown">

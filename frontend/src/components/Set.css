@@ -40,6 +40,22 @@ set-header {
     border-radius: 8px;
 }
 
+.setPanel button {
+    width: 32px;
+    height: 32px;
+    min-height: 0px;
+    min-width: 0px;
+    flex-shrink: 1;
+    padding: 0;
+
+    background-color: transparent;
+    border: 0px;
+    color: var(--danger);
+    
+    display: grid;
+    place-items: center;
+}
+
 
 .setPanel span {
     width: 100%;
@@ -52,4 +68,8 @@ set-header {
 .setPanel button {
     min-width: 30px;
     min-width: 30px;
+}
+
+button:disabled {
+    color: var(--text-muted);
 }

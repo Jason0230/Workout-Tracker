@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./Set.css";
+import { IconCircleMinus } from '@tabler/icons-react';
 
-export default function Set( { set, index, onUpdate, onDelete } ) {
+export default function Set( { set, index, onUpdate, onDelete, disabled = false } ) {
     const [reps, setReps] = useState(set.reps);
     const [weight, setWeight] = useState(set.weight);
     const [unit, setUnit] = useState(set.weight_unit);
@@ -55,7 +56,9 @@ export default function Set( { set, index, onUpdate, onDelete } ) {
                 <option value="kg">kg</option>
             </select>
 
-            <button onClick={() => onDelete(set.id)}>-</button>
+            <button disabled={disabled} onClick={() => onDelete(set.id)}>
+                <IconCircleMinus size="30"/>
+            </button>
         </div>
     );
 }

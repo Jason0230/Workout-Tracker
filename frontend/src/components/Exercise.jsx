@@ -105,6 +105,7 @@ export default function ExercisePanel( { name, onDelete, onEdit, exerciseId, isC
                                     index={index}
                                     onUpdate={handleUpdateSet}
                                     onDelete={handleDeleteSet}
+                                    disabled={sets.length == 1}
                                     />
                             </li>
                         )}

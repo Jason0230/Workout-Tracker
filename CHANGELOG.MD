@@ -15,6 +15,8 @@
 ## [v1.1.2] - In development - Login Page and Register Page Overhaul
 - Overhauled Login Page
 - Overhauled Register Page
+- Updated Icons
+- Changed Exercises to have at least one exercise (Cannot remove all sets from exercise)
 
 ## [v1.1.1] - 2026-12-02 - Bug Fixes, and UI Clarity Updates
 - Added 0.5 opacity to disabled buttons for easy visibility
