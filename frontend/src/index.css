@@ -12,12 +12,25 @@
 
   /* Active/hover/focus borders */
   --border-focus: #778DA9;                    /* Full opacity for focus */
+
+  --error: #fca5a5;
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
+
+/* 2. Comfortable thumb tap targets + no double-tap zoom delay */
+button, a {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* 3. Use dvh instead of vh so iOS Safari's address bar doesn't cut off modals/pages */
+.app-shell {
+  min-height: 100dvh;
+}
 
 body {
   margin: 0;
@@ -25,7 +38,6 @@ body {
   font-weight: 400;
   background: var(--bg-page);
   color: var(--text-primary);
-  padding: 24px;
 }
 
 ul {
@@ -59,7 +71,7 @@ textarea {
   border: 1px solid var(--border-default);
   border-radius: 6px;
   padding: 8px 10px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color-scheme: dark; /* makes the date picker calendar icon light */
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }

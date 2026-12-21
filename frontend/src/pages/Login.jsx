@@ -3,6 +3,10 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+import { IconKey, IconAt, IconEye, IconEyeOff } from '@tabler/icons-react';
+
+import "./auth.css";
+
 
 export default function Login() {
 
@@ -10,14 +14,27 @@ export default function Login() {
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
+    const [emailError, setEmailError] = useState("");
+
     const [password, setPassword] = useState("");
+    const [passwordError, setPasswordError] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
     const [submitting, setSubmitting] = useState(false);
-    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError("");
+
+        const missingEmail = email.trim() === "";
+        const missingPassword = password.trim() === "";
+
+        if (missingEmail || missingPassword) {
+            setEmailError(missingEmail ? "Email is Required" : "");
+            setPasswordError(missingPassword ? "Password is Required" : "");
+            return;
+        }
+        
         setSubmitting(true);
 
         try {
@@ -25,7 +42,15 @@ export default function Login() {
             navigate("/");
         }
         catch (err) {
-            setError(err.message);   // "Invalid Email or Password"
+            const msg = (err.message || "").toLowerCase();
+
+            if (msg.includes("invalid email or password")) {
+                setEmailError("Invalid Email or Password");
+                setPasswordError("Invalid Email or Password");
+            } else {
+                setEmailError(err.message || "Login failed. Please try again.");
+            }
+
         }
         finally {
             setSubmitting(false);
@@ -35,55 +60,96 @@ export default function Login() {
 
     const handleDemoSubmit = async (e) => {
         e.preventDefault();
-        setError("");
         setSubmitting(true);
+
+        if (loading) return;
+        setLoading(true);
 
         try {
             await demoLogin();
             navigate("/");
         }
         catch (err) {
-            setError(err.message);   // "Invalid Email or Password"
         }
         finally {
             setSubmitting(false);
+            setLoading(false);
         }
     }
 
     return (
-        <>
-            <form onSubmit={handleSubmit}>
+        <div className="auth-page">
+            <div className="auth-card">
 
-                <label> Email: </label>
-                <input 
-                    id="email" 
-                    type="email"
-                    value={email}
-                    onChange= {(e) => setEmail(e.target.value)}
-                />
+                <div className="auth-header">
+                    <p>Sign In</p>
+                </div>
 
-                <br/>
+                <form className="auth-form" onSubmit={handleSubmit} noValidate>
 
-                <label> Password: </label>
-                <input 
-                    id="password" 
-                    type="text"
-                    value={password}
-                    onChange= {(e) => setPassword(e.target.value)}
-                />
+                    <div className={`auth-field ${emailError !== "" ? "error-field" : ""}`}>
+                        <div className="icon">
+                            <IconAt stroke={2}/>
+                        </div>
+                        
+                        <input 
+                            id="email" 
+                            type="email"
+                            value={email}
+                            placeholder="Email Address"
+                            onChange= {(e) => {
+                                setEmail(e.target.value)
+                                if (emailError) setEmailError("");
+                            }}
+                        />
+                        
+                    </div>
+                    <p>{emailError === "" ? "\u00A0" : emailError}</p>
+                    
+                    <div className={`auth-field ${passwordError !== "" ? "error-field" : ""}`} >
+                        <div className="icon">
+                            <IconKey />
+                        </div>
+                        
+                        
+                        <input 
+                        id="password" 
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Password"
+                        className="password"
+                        value={password}
+                        onChange= {(e) => {
+                            setPassword(e.target.value)
+                            if (passwordError) setPasswordError("");
+                            }}
+                        />
 
-                <button type="submit" disabled={submitting}>
-                    {submitting ? "Logging in..." : "Log In"}
-                </button>
+                        <button type="button" className={`password-icon ${passwordError !== "" ? "error-field" : ""}`} onClick={() => {setShowPassword(!showPassword)}}>
+                            {showPassword ? <IconEyeOff/> : <IconEye/>}
+                        </button>
+                        
+                    </div>
+                    <p>{passwordError === "" ? "\u00A0" : passwordError}</p>
+
+                    
+
+                    <button type="submit" disabled={submitting}>
+                        {submitting ? "Logging in..." : "Log In"}
+                    </button> 
+                </form>
+
+
+                <div className="register">
+                    <p>No account? <Link to="/register">Register</Link></p>
+                </div>
+                
+                <button type="button" className="demo-button" onClick={handleDemoSubmit}>Use Demo Instead?</button>
 
                 
+            </div>
 
-                <p>No account? <Link to="/register">Register</Link></p>
-                <button type="button" onClick={handleDemoSubmit}>Use Demo Instead?</button>
-
-                {error && <p role="alert">{error}</p>}
-            </form>
-        </>
+        </div>
+        
     );
 
 

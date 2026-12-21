@@ -36,3 +36,4 @@ frontend/.env.local
 *.njsproj
 *.sln
 *.sw?
+node_modules

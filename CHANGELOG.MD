@@ -7,12 +7,14 @@
 ### TODO Future, Ordered by Priority
 - [ ] Navigation Bar on Top
 - [ ] A way to edit custom exercises
-- [ ] Overhaul Login Page
-- [ ] Overhaul Register Page
 - [ ] Add workout history charts (volumne)
 - [ ] Add rest timer between sets
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
+
+## [v1.1.2] - In development - Login Page and Register Page Overhaul
+- Overhauled Login Page
+- Overhauled Register Page
 
 ## [v1.1.1] - 2026-12-02 - Bug Fixes, and UI Clarity Updates
 - Added 0.5 opacity to disabled buttons for easy visibility
@@ -30,7 +32,6 @@
 - **Curated exercise seed script** (`seed.js`) powered by `free-exercise-db` with keyword filtering, base-name deduplication, and equipment normalization.
 - **New Exercise Selection Screen** which includes filtering by name, muscle group, and equipment to navigate to desired exercises
 - **New Exercise Creation Screen**, to incorporate the new equipment and muscle fields.
-
 
 ### Changed
 - **Idempotent seeding:** `seed.js` now renames legacy default exercises in place and updates muscle/equipment links without breaking historical workout foreign keys.

@@ -1,0 +1,125 @@
+.auth-page {
+    display: flex;
+    width: 100%;
+    min-height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+.auth-card {
+    border: 2px solid var(--border-default);
+    border-radius: 10px;
+    padding: 24px 20px;
+    min-width: min(80vw, 300px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-header p {
+    margin: 0;
+    font-size: 30px;
+    padding-bottom: 16px;
+    text-align: center;
+}
+
+.register p {
+    margin: 0;
+    font-size: 16px;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.auth-form button, input {
+    padding: 10px;
+    margin: 0px;
+    min-height: min(80vh, 40px);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.auth-form p {
+    padding: 0px;
+    margin: 0px;
+    color: var(--error);
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+}
+
+.auth-field input {
+    flex-grow: 1;
+    height: 50px;
+    border-radius: 0px 5px 5px 0px;
+    border: var(--border-default) 2px solid;
+    border-left: 0px;
+    padding: 1em;
+    transition: border-color 0.15s ease;
+}
+
+.auth-field .password {
+    border-right: 0px;
+    border-radius: 0px;
+}
+
+.auth-field .password-icon {
+
+    height: 50px;
+    display: grid;
+    justify-items: end;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+
+    border: var(--border-default) 2px solid;
+    border-left: 0px;
+    padding-right: 5px;
+    border-radius: 0px 5px 5px 0px;
+    margin: 0px;
+}
+
+.auth-field .icon {
+    width: 50px;
+    height: 50px;
+    border: var(--border-default) 2px solid;
+    border-radius: 5px 0px 0px 5px;
+
+    display: grid;
+    place-items: center;
+    transition: border-color 0.15s ease;
+}
+
+.demo-button {
+    min-height: min(80vh, 40px);
+    opacity: 80%;
+}
+
+.error-field .icon, 
+.error-field input, 
+.error-field .password-icon
+{
+    border-color: var(--error);
+}
+
+.auth-field:focus-within .icon,
+.auth-field:focus-within input,
+.auth-field:focus-within .password-icon
+{
+    border-color: var(--border-focus);
+}
+
+
+.auth-field input:focus {
+    box-shadow: none; /* overrides global input:focus glow so there's no seam */
+}
