@@ -12,11 +12,14 @@
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
 
-## [v1.1.2] - In development - Login Page and Register Page Overhaul
+## [v1.1.3] - 2026-12-21 - Login Page and Register Page Overhaul
 - Overhauled Login Page
 - Overhauled Register Page
 - Updated Icons
 - Changed Exercises to have at least one exercise (Cannot remove all sets from exercise)
+
+## [v1.1.2] - 2026-12-04 - Major Bug Fix
+- Fixed Major Bug, where refreshToken wasn't properly being refresh, causing server crash.
 
 ## [v1.1.1] - 2026-12-02 - Bug Fixes, and UI Clarity Updates
 - Added 0.5 opacity to disabled buttons for easy visibility
