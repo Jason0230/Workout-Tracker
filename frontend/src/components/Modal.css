@@ -9,7 +9,7 @@
 }
 
 .modal-content {
-  background: #234C6A;
+  background: var(--bg-card);
   padding: 25px;
   border-radius: 8px;
   max-width: 85vh;

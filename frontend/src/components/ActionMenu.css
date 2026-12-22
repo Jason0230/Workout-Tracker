@@ -34,7 +34,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border-default);
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px var(--focus-ring);
   overflow: hidden;
 }
 
@@ -47,9 +47,9 @@
 }
 
 .menuDropdown button:hover {
-  background: var(--text-muted);
+  background: var(--bg-hover);
 }
 
 .menuDropdown button.danger {
-  color: #F54927;
+  color: var(--danger);
 }

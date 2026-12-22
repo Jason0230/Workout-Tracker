@@ -71,5 +71,5 @@ set-header {
 }
 
 button:disabled {
-    color: var(--text-muted);
+    color: var(--bg-disabled);
 }

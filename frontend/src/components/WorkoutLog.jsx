@@ -154,10 +154,6 @@ export default function WorkoutLog() {
                     />)}
                 </Modal>
 
-                {/* Test for new exercise form
-                <Modal isOpen={true} title={"title"} onClose={() => {}}>
-                    <ExerciseList onSubmit={()=> {}}/>
-                </Modal>*/}
             </div>
 
             

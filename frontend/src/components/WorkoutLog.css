@@ -1,5 +1,4 @@
 .workoutLog {
-    max-width: 768px;
     padding: 12px;
     display: flex;
     flex-direction: column;
@@ -49,7 +48,7 @@
 
 .emptyState {
   text-align: center;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 48px 16px;
   border: 1px dashed var(--border-default);
   border-radius: 8px;

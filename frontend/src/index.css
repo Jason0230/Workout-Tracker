@@ -1,20 +1,32 @@
 :root {
-  --bg-page: #0D1B2A;      /* Page background */
-  --bg-card: #1B263B;      /* Workout & Exercise panels */
-  --bg-elevated: #415A77;  /* Hover states / borders / inputs */
-  --text-muted: #778DA9;   /* Secondary text & subtle borders */
-  --text-primary: #E0E1DD; /* Main text & primary CTA */
+  /* Surfaces (BG, Panels) */
+  --bg-app: #1e1d21;
+  --bg-card: #36343A;
+  --bg-input: #2a292e;
+  --bg-hover: #4C4E59;
 
-  /* Default card & input borders (subtle) */
-  --border-subtle: rgba(119, 141, 169, 0.2);  /* #778DA9 at 20% */
-  /* Slightly stronger borders (dropdowns, modals, dashed buttons) */
-  --border-default: rgba(65, 90, 119, 0.6);   /* #415A77 at 60% */
+  /* Borders */
+  --border-default: #4C4E59;
+  --border-focus: #858E97;
 
-  /* Active/hover/focus borders */
-  --border-focus: #778DA9;                    /* Full opacity for focus */
+  /* Text */
+  --text-primary: #F4F5F4;
+  --text-secondary: #858E97;
 
-  --error: #fca5a5;
-  --danger: #d74338;
+  /* Accent (Active nav link, primary buttons, volume chart line) */
+  --accent-bg: #B4AA94;       /* Warm sand */
+  --accent-text: #1e1d21;     /* Dark text on sand button for readability */
+  --accent-hover: #c5bca8;
+
+  --danger: #D97777;                  /* Text, error messages, icons */
+
+  --focus-ring: rgba(180, 170, 148, 0.25);   /* #B4AA94 at 25% */
+  --danger-ring: rgba(217, 119, 119, 0.25);  /* #D97777 at 25% */
+
+  /* Disabled */
+  --bg-disabled: #26252a;
+  --text-disabled: #636870;
+  --border-disabled: #3e4047;
 }
 
 *, *::before, *::after {
@@ -37,7 +49,7 @@ body {
   margin: 0;
   font-family: "IBM Plex Mono", monospace;
   font-weight: 400;
-  background: var(--bg-page);
+  background: var(--bg-app);
   color: var(--text-primary);
 }
 
@@ -48,11 +60,11 @@ ul {
 }
 
 button {
-  background-color: var(--bg-elevated); /* #415A77 */
+  background-color: var(--bg-input); /* #415A77 */
   color: var(--text-primary);           /* #E0E1DD */
   padding: 6px 12px;
   margin: 2px;
-  border: 1px solid rgba(119, 141, 169, 0.45);
+  border: 1px solid var(--focus-ring);
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
@@ -60,14 +72,14 @@ button {
 }
 
 button:hover {
-  background-color: #4f6d8f;
-  border-color: var(--text-muted);      /* #778DA9 */
+  background-color: var(--bg-hover);
+  border-color: var(--border-focus);      /* #778DA9 */
 }
 
 input,
 select,
 textarea {
-  background-color: var(--bg-page);
+  background-color: var(--bg-app);
   color: var(--text-primary);
   border: 1px solid var(--border-default);
   border-radius: 6px;
@@ -83,59 +95,9 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(119, 141, 169, 0.25); /* subtle glow */
+  box-shadow: var(--focus-ring); /* subtle glow */
 }
 
-/* Tier 1: + Add Workout (Top Header) */
-.btn-primary {
-  background-color: var(--text-primary);
-  color: var(--bg-page);
-  border: none;
-  padding: 16px 16px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
-}
-.btn-primary:hover {
-  background-color: #ffffff;
-}
-
-/* Tier 2: + Add Exercise (Bottom of WorkoutPanel) */
-.btn-secondary {
-  width: 100%;
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px dashed var(--bg-elevated);
-  padding: 12px 12px;
-  border-radius: 6px;
-  margin-top: 10px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.btn-secondary:hover {
-  color: var(--text-primary);
-  border-color: var(--text-muted);
-  background-color: rgba(65, 90, 119, 0.2); /* #415A77 tint */
-}
-
-/* Tier 3: + Add Set (Bottom of ExercisePanel) */
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border: 2px var(--border-subtle);
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.btn-ghost:hover {
-  color: var(--text-primary);
-  background-color: rgba(65, 90, 119, 0.35);
-}
 
 
 /* Buttons & links (only shows on keyboard Tab, not mouse clicks) */
@@ -148,4 +110,14 @@ a:focus-visible {
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+a {
+  color: var(--accent-bg);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }

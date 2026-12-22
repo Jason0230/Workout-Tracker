@@ -49,7 +49,7 @@
 .auth-form p {
     padding: 0px;
     margin: 0px;
-    color: var(--error);
+    color: var(--danger);
 }
 
 .auth-field {
@@ -109,7 +109,7 @@
 .error-field input, 
 .error-field .password-icon
 {
-    border-color: var(--error);
+    border-color: var(--danger);
 }
 
 .auth-field:focus-within .icon,
