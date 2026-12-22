@@ -39,7 +39,7 @@ export default function Login() {
 
         try {
             await login(email, password);
-            navigate("/");
+            navigate("/workout-log", { replace: true });
         }
         catch (err) {
             const msg = (err.message || "").toLowerCase();
@@ -67,7 +67,7 @@ export default function Login() {
 
         try {
             await demoLogin();
-            navigate("/");
+            navigate("/workout-log", { replace: true });
         }
         catch (err) {
         }

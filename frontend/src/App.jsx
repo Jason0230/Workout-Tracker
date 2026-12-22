@@ -20,14 +20,6 @@ export default function App() {
                     <Register />
                 </PublicRoute>
             } />
-            <Route
-                path="/"
-                element={
-                    <ProtectedRoute>
-                        <WorkoutLog />
-                    </ProtectedRoute>
-                }
-            />
 
             <Route
                 path="/workout-log"
@@ -72,6 +64,18 @@ export default function App() {
                     </ProtectedRoute>
                 }
             />
+
+            <Route
+                path="/"
+                element={
+                    <ProtectedRoute>
+                        <WorkoutLog />
+                    </ProtectedRoute>
+                }
+            />
         </Routes>
+
+
+
     );
 }

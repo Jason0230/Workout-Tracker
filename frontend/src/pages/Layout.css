@@ -49,20 +49,34 @@
     width: 100%;
 }
 
-.sidebar a {
+.sidebar a, .sidebar button {
     display:flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding-left: 10px;
     padding-right: 10px;
+    color: var(--accent-hover);
+    border: 0;
+    font-family: inherit;
 }
+
+.sidebar button:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    background-color: transparent;
+}
+
+.logout {
+    margin-top: auto;
+}
+
 
 .user svg {
     flex-shrink: 0;
 }
 
-p {
+.user p {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -70,7 +84,7 @@ p {
 }
 
 .backdrop, .menu-button {
-    display:none;
+    display: none;
 }
 
 @media (max-width: 768px) {

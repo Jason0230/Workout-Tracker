@@ -8,7 +8,7 @@ export default function PublicRoute({ children }) {
     if (loading) return null;
 
     // Already logged in -> send straight to the home/workout page
-    if (user) return <Navigate to="/" replace />;
+    if (user) return <Navigate to="/workout-log" replace />;
 
     return children;
 }

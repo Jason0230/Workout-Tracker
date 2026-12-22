@@ -16,7 +16,6 @@ import { useAuth } from "../context/AuthContext";
 // Contains a list of Workout components
 
 export default function WorkoutLog() {
-    const { logout } = useAuth();
 
     const [workouts, setWorkouts] = useState([]);
     const [expandedWorkouts, setExpandedWorkouts] = useState({});
@@ -99,9 +98,8 @@ export default function WorkoutLog() {
 
                 <div className="workoutLogHeaderActions">
 
-                    <button className="btn-addWorkout btn-primary" onClick={() => setModalIsOpen(true)}>+ Add Workout</button>
-                    <button className="btn-sort btn-primary" onClick={() => setNewestFirst((prev) => !prev)}>Sort: {newestFirst ? "Newest ↓" : "Oldest ↑"}</button>
-                    <button className= "btn-logout btn-primary" onClick={logout}>Logout</button>
+                    <button className="btn-addWorkout" onClick={() => setModalIsOpen(true)}>+ Add Workout</button>
+                    <button className="btn-sort" onClick={() => setNewestFirst((prev) => !prev)}>Sort: {newestFirst ? "Newest ↓" : "Oldest ↑"}</button>
                     
                 </div>
                 

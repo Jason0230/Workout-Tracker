@@ -9,7 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 
 export default function Layout( {children} ) {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -35,6 +35,8 @@ export default function Layout( {children} ) {
                 <NavLink to="/history">History</NavLink>
                 <NavLink to="/fatigue">Fatigue</NavLink>
                 <NavLink to="/custom-exercises">Manage Custom Exercises</NavLink>
+
+                <button className="logout" onClick={logout}>Logout</button>
             </aside>
             
             {/* Content */}
