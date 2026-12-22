@@ -10,11 +10,10 @@
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
 
-## [v1.2.0] - In Development - Side Bar and Color Palette Changes
+## [v1.1.4] - 2026-12-22 - Side Bar and Color Palette Changes
 - Added a side bar with navigation to different future features
 - Moved logout button to side bar
 - Changed Color Palette
-
 
 ## [v1.1.3] - 2026-12-21 - Login Page and Register Page Overhaul
 - Overhauled Login Page
