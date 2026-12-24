@@ -17,14 +17,18 @@
 */
 
 import { useEffect, useMemo, useState } from "react";
-import { getWorkouts } from "../api/workout";
-
-import VolumeChart from "./VolumeChart";
-import OneRepMaxChart from "./OneRepMaxChart";
+import { getWorkouts } from "../../api/workout";
 
 import "./ProgressionCharts.css";
 
+import VolumeChart from "./VolumeChart";
+import OneRepMaxChart from "./OneRepMaxChart";
+import InfoButton from "../../components/InfoButton";
+
+
+
 const KG_TO_LB = 2.20462;
+const breakpoint = 768;
 
 export default function ProgressionCharts() {
 
@@ -159,6 +163,7 @@ export default function ProgressionCharts() {
     }
 
     const chartData = useMemo(() => buildChartData(workouts), [workouts, volumeUnits, onRepMaxUnits]);
+
     const availableExercises = useMemo(() => {
         const exerciseSet = new Set();
 
@@ -170,6 +175,7 @@ export default function ProgressionCharts() {
 
         return Array.from(exerciseSet).sort(); // alphabetical for your dropdown
     }, [chartData]);
+
     const availableMuscle = useMemo(() => {
         const muscleSet = new Set();
 
@@ -182,8 +188,6 @@ export default function ProgressionCharts() {
         return Array.from(muscleSet).sort();
     }, [chartData]);
     
-
-    console.log(chartData);
     
     const activeExercise = selectedExercise || availableExercises[0] || "";
     const activeMuscle = selectedMuscle || availableMuscle[0] || "";
@@ -226,7 +230,9 @@ export default function ProgressionCharts() {
                         
                         <div className="chart-content-header">
                             <p>{activeMuscle} Volume over {volumeRange} days</p>
-                            <button>i</button>
+                            <InfoButton className="info-button" align="right-bottom" mobile_align="left-bottom">
+                                <p>{"Volume = Reps x Weight \n\nIf Muscle is not Primary:\nVolume = 0.5 x Reps x Weight"}</p>
+                            </InfoButton>
                         </div>
                         
                         <VolumeChart 
@@ -268,7 +274,9 @@ export default function ProgressionCharts() {
 
                         <div className="chart-content-header">
                             <p>{activeExercise} Estimated One Rep Max</p>
-                            <button>i</button>
+                            <InfoButton className="info-button" align="right-bottom" mobile_align="left-bottom">
+                                <p>{"Uses Epley Formula:\nEst 1RM = Weight * (1 + Reps/30)"}</p>
+                            </InfoButton>
                         </div>
 
                         <OneRepMaxChart 

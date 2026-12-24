@@ -10,8 +10,8 @@
 
     min-width: max(200px, 20vw);
     width: max(200px, 20vw);
-    min-height: 100vh;
-    height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
     background-color: var(--bg-input);
 
     display: flex;

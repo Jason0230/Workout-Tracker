@@ -3,15 +3,12 @@ import { Chart as ChartJS, Legend, Title, CategoryScale } from "chart.js/auto";
 ChartJS.register(Legend, Title, CategoryScale);
 import { Line } from "react-chartjs-2";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import "./Chart.css";
 
 const getCssVar = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-const accent = getCssVar("--accent-color") || "#c5bca8";
-const muted = getCssVar("--text-disabled") || "#636870";
-const border = getCssVar("--border-focus");
 
 const getDateKey = (daysAgo) => {
   const d = new Date();
@@ -23,9 +20,7 @@ export default function VolumeChart({ chartData, muscle, days, unit = "lb"}) {
 
     days = Number(days);
 
-    if (!chartData.length) {
-        return <p className="chart-empty">No data yet.</p>;
-    }
+    const tooltipRef = useRef(null);
 
     const { labels, current, previous, currentRadii, previousRadii } = useMemo(() => {
         const volumeByDate = new Map(
@@ -64,6 +59,41 @@ export default function VolumeChart({ chartData, muscle, days, unit = "lb"}) {
 
 
     if (!muscle) return <p className="chart-empty">No volume data yet.</p>;
+
+
+    const handleTooltip = ({ tooltip }) => {
+        const el = tooltipRef.current;
+        if (!el) return;
+
+        if (tooltip.opacity === 0 || !tooltip.dataPoints?.length) {
+            el.innerHTML = `<span class="tooltip-placeholder">Hover over chart for details</span>`;
+            return;
+        }
+
+        const date = tooltip.dataPoints[0].label;
+
+        // Show both Current and Previous datasets
+        const items = tooltip.dataPoints
+            .map((point) => {
+                const label = point.datasetIndex === 0 ? "Current" : "Prev";
+                const val = point.parsed.y.toLocaleString();
+                return `<span class="tooltip-value">${label}: ${val} ${unit}</span>`;
+            })
+            .join(` <span class="tooltip-placeholder">|</span> `);
+
+
+        const currPoint = tooltip.dataPoints.find((p) => p.datasetIndex === 0);
+        const prevPoint = tooltip.dataPoints.find((p) => p.datasetIndex === 1);
+
+        let difference = "";
+        if (currPoint && prevPoint) {
+            const diff = currPoint.parsed.y - prevPoint.parsed.y;
+            const sign = diff > 0 ? "+" : diff < 0 ? "-" : "";
+            difference = `<span class="tooltip-placeholder">|</span> <span class="tooltip-value">Diff: ${sign}${Math.abs(diff).toLocaleString()} ${unit}</span>`;
+        }
+
+            el.innerHTML = `<span class="tooltip-date">${date}</span> ${items}`;
+        }
     
     const options = {
         responsive: true,
@@ -83,34 +113,8 @@ export default function VolumeChart({ chartData, muscle, days, unit = "lb"}) {
                 },
             },
             tooltip: {
-            backgroundColor: "#18181b",
-            borderColor: "rgba(224, 214, 194, 0.35)",
-            borderWidth: 1,
-            cornerRadius: 6,
-            padding: 12,
-            boxPadding: 6,
-            titleColor: "#94a3b8",
-            titleFont: { size: 12, family: "IBM Plex Mono, monospace" },
-            bodyColor: "#f4f5f4",
-            bodyFont: { size: 13, family: "IBM Plex Mono, monospace" },
-            bodySpacing: 6,
-            footerColor: "#e0d6c2",
-            footerFont: { size: 12, weight: "bold", family: "IBM Plex Mono, monospace" },
-            footerMarginTop: 8,
-            callbacks: {
-            title: (items) => items[0]?.label || "",
-            label: (ctx) =>
-                ` ${ctx.dataset.label}: ${Math.round(ctx.parsed.y).toLocaleString()} ${unit}`,
-            footer: (items) => {
-                if (items.length < 2) return "";
-                const curr = items[0].parsed.y;
-                const prev = items[1].parsed.y;
-                const diff = Math.round(curr - prev);
-                const sign = diff >= 0 ? "+" : "";
-                return `Diff: ${sign}${diff.toLocaleString()} ${unit}`;
-            },
-            },
-
+                enabled: false,
+                external: handleTooltip
             },
         
         },
@@ -180,8 +184,15 @@ export default function VolumeChart({ chartData, muscle, days, unit = "lb"}) {
     };
 
     return (
-        <div className="chart-container">
-            <Line data={data} options={options} />
+        <div className="chart-wrapper">
+
+            <div className="chart-tooltip-bar" ref={tooltipRef}>
+                <span className="tooltip-placeholder">Hover over chart for details</span>
+            </div>
+
+            <div className="chart-container">
+                <Line data={data} options={options} />
+            </div>
         </div>
     );
 }

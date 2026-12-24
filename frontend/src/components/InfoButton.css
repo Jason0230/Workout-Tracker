@@ -1,0 +1,211 @@
+
+.info-container {
+    position: relative;
+    display: inline-block;
+
+    width: fit-content;
+    height: fit-content;
+}
+
+.info-button {
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.info-content {
+    position: absolute;
+    white-space: pre;
+    background-color: var(--bg-app);
+
+    border: 2px var(--border-focus) solid;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--focus-ring);
+
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    z-index: 10;                 /* Keeps it above nearby elements */
+}
+
+.info-content.top-left {
+    bottom: 100%;          /* Places it above the button */
+    right: 0;
+    top:auto;
+    left:auto;
+    margin-bottom: 5px;
+}
+
+.info-content.top-center {
+    bottom: 100%;          /* Places it above the button */
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    margin-bottom: 5px;
+}
+
+.info-content.top-right {
+    bottom: 100%;          /* Places it above the button */
+    left: 0;
+    top:auto;
+    right:auto;
+    margin-bottom: 5px;
+}
+
+.info-content.right-top {
+    bottom: 0;          /* Places it above the button */
+    left: 100%;
+    top:auto;
+    right:auto;
+    margin-left: 5px;
+}
+
+.info-content.right-bottom {
+    top: 0;          /* Places it above the button */
+    left: 100%;
+    bottom:auto;
+    right:auto;
+    margin-left: 5px;
+}
+
+.info-content.left-top {
+    bottom: 0;          /* Places it above the button */
+    right: 100%;
+    top:auto;
+    left:auto;
+    margin-right: 5px;
+}
+
+.info-content.left-bottom {
+    top: 0;          /* Places it above the button */
+    right: 100%;
+    bottom:auto;
+    left:auto;
+    margin-right: 5px;
+}
+
+.info-content.bottom-left {
+    top: 100%;          /* Places it above the button */
+    right: 0;
+    bottom:auto;
+    left:auto;
+    margin-top: 5px;
+}
+
+.info-content.bottom-center {
+    top: 100%;          /* Places it above the button */
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    margin-top: 5px;
+}
+
+.info-content.bottom-right {
+    top: 100%;          /* Places it above the button */
+    left: 0;
+    bottom:auto;
+    right:auto;
+    margin-top: 5px;
+}
+
+
+.info-content.closed {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+
+.info-content.mobile-top-left {
+    bottom: 100%;          /* Places it above the button */
+    right: 0;
+    top:auto;
+    left:auto;
+    margin-bottom: 5px;
+}
+
+.info-content.mobile-top-center {
+    bottom: 100%;          /* Places it above the button */
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    margin-bottom: 5px;
+}
+
+.info-content.mobile-top-right {
+    bottom: 100%;          /* Places it above the button */
+    left: 0;
+    top:auto;
+    right:auto;
+    margin-bottom: 5px;
+}
+
+.info-content.mobile-right-top {
+    bottom: 0;          /* Places it above the button */
+    left: 100%;
+    top:auto;
+    right:auto;
+    margin-left: 5px;
+}
+
+.info-content.mobile-right-bottom {
+    top: 0;          /* Places it above the button */
+    left: 100%;
+    bottom:auto;
+    right:auto;
+    margin-left: 5px;
+}
+
+.info-content.mobile-left-top {
+    bottom: 0;          /* Places it above the button */
+    right: 100%;
+    top:auto;
+    left:auto;
+    margin-right: 5px;
+}
+
+.info-content.mobile-left-bottom {
+    top: 0;          /* Places it above the button */
+    right: 100%;
+    bottom:auto;
+    left:auto;
+    margin-right: 5px;
+}
+
+.info-content.mobile-bottom-left {
+    top: 100%;          /* Places it above the button */
+    right: 0;
+    bottom:auto;
+    left:auto;
+    margin-top: 5px;
+}
+
+.info-content.mobile-bottom-center {
+    top: 100%;          /* Places it above the button */
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    margin-top: 5px;
+}
+
+.info-content.mobile-bottom-right {
+    top: 100%;          /* Places it above the button */
+    left: 0;
+    bottom:auto;
+    right:auto;
+    margin-top: 5px;
+}
+    
+}

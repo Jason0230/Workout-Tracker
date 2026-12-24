@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 
 import WorkoutPanel from './Workout';
-import Modal from "./Modal";
-import Form from "./Form";
+import Modal from "../../components/Modal";
+import Form from "../../components/Form";
 import ExerciseForm from "./ExerciseForm";
 import ExerciseList from "./ExerciseList";
 
 import "./WorkoutLog.css";
 
-import { getWorkouts, createWorkout, deleteWorkout, updateWorkout } from "../api/workout";
-import { getExercises } from '../api/exercise';
-import { useAuth } from "../context/AuthContext";
+import { getWorkouts, createWorkout, deleteWorkout, updateWorkout } from "../../api/workout";
+import { getExercises } from '../../api/exercise';
+import { useAuth } from "../../context/AuthContext";
 
 // contains the code for workoutlog
 // Contains a list of Workout components

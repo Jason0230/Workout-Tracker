@@ -5,7 +5,7 @@
 import { useLocation, NavLink } from "react-router-dom";
 import "./Layout.css";
 import { IconUserCircle, IconMenu2Filled } from '@tabler/icons-react';
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
 
 export default function Layout( {children} ) {

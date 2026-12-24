@@ -3,12 +3,12 @@ import "./Workout.css"
 import { useState, useEffect } from 'react';
 
 import ExercisePanel from "./Exercise";
-import Modal from "./Modal"
-import ActionMenu from "./ActionMenu";
+import Modal from "../../components/Modal"
+import ActionMenu from "../../components/ActionMenu";
 import ExerciseList from "./ExerciseList";
 
-import { addExerciseToWorkout, getExerciseFromWorkout, updateWorkoutExercise, removeExerciseFromWorkout } from "../api/workoutExercise";
-import { createSet } from "../api/set";
+import { addExerciseToWorkout, getExerciseFromWorkout, updateWorkoutExercise, removeExerciseFromWorkout } from "../../api/workoutExercise";
+import { createSet } from "../../api/set";
 
 export default function WorkoutPanel( { date, onEdit, onDelete, workoutId, handleCreateExercise, availableExercises, imExpanded } ) {
     const [exercises, setExercises] = useState([]);

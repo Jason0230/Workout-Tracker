@@ -3,9 +3,9 @@ import "./Exercise.css";
 import "./Set.css";
 
 import { useState, useEffect } from 'react';
-import { getSets, createSet, updateSet, deleteSet } from "../api/set";
+import { getSets, createSet, updateSet, deleteSet } from "../../api/set";
 import Set from "./Set";
-import ActionMenu from "./ActionMenu";
+import ActionMenu from "../../components/ActionMenu";
 
 /* 
     Exercise Panel

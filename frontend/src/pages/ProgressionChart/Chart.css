@@ -1,0 +1,45 @@
+
+.chart-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-container {
+    position: relative;
+    width: 95%;        /* Overrides align-items: center shrinking */
+    height: 350px;      /* Explicit height for maintainAspectRatio: false */
+}
+
+.tooltip-date {
+    color: #94a3b8;
+    font-size: 12px;
+    text-wrap: nowrap;
+}
+
+.tooltip-value {
+    color: #e0d6c2;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tooltip-placeholder {
+    color: #636870;
+    font-size: 12px;
+}
+
+.chart-tooltip-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 36px;
+    padding: 6px 14px;
+    margin-bottom: 10px;
+
+    background-color: #18181b;
+    border: 1px solid rgba(224, 214, 194, 0.35);
+    border-radius: 6px;
+    font-family: "IBM Plex Mono", monospace;
+}

@@ -3,7 +3,7 @@ import { Chart as ChartJS, Legend, Title, CategoryScale } from "chart.js/auto";
 ChartJS.register(Legend, Title, CategoryScale);
 import { Line } from "react-chartjs-2";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import "./Chart.css";
 
 const getCssVar = (name) =>
@@ -20,12 +20,8 @@ const getDateKey = (daysAgo) => {
 };
 
 export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}) {
-
+    const tooltipRef = useRef(null);
     days = Number(days);
-
-    if (!chartData.length) {
-        return <p className="chart-empty">No data yet.</p>;
-    }
 
     const { labels, current } = useMemo(() => {
         const exerciseByDate = new Map(
@@ -46,6 +42,25 @@ export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}
 
 
     if (!exercise) return <p className="chart-empty">No data yet.</p>;
+
+    const handleTooltip = ({ tooltip }) => {
+        const el = tooltipRef.current;
+        if (!el) return;
+
+        if (tooltip.opacity === 0 || !tooltip.dataPoints?.length === 0) {
+            el.innerHTML = `<span class="tooltip-placeholder">Hover over chart for details</span>`;
+            return;
+        }
+
+        const point = tooltip.dataPoints[0];
+        const date = point.label;
+        const value = point.parsed.y;
+
+        el.innerHTML = `
+                        <span class="tooltip-date">${date}</span>
+                        <span class="tooltip-value">Est. 1RM: ${value} ${unit}</span>
+                    `;
+    }
     
     const options = {
         responsive: true,
@@ -60,20 +75,8 @@ export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}
                 display: false
             },
             tooltip: {
-                backgroundColor: "#18181b",
-                borderColor: "rgba(224, 214, 194, 0.35)",
-                borderWidth: 1,
-                cornerRadius: 6,
-                padding: 12,
-                displayColors: false, // hides the little color box
-                titleColor: "#94a3b8",
-                titleFont: { size: 12, family: "IBM Plex Mono, monospace" },
-                bodyColor: "#e0d6c2",
-                bodyFont: { size: 14, weight: "bold", family: "IBM Plex Mono, monospace" },
-                callbacks: {
-                title: (items) => items[0]?.label || "",
-                label: (ctx) => `Est. 1RM: ${ctx.parsed.y} ${unit}`,
-                },
+                enabled: false,
+                external: handleTooltip,
             },
 
         
@@ -128,8 +131,16 @@ export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}
     };
 
     return (
-        <div className="chart-container">
-            <Line data={data} options={options} />
+        <div className="chart-wrapper">
+
+            <div className="chart-tooltip-bar" ref={tooltipRef}>
+                <span className="tooltip-placeholder">Hover over chart for details</span>
+            </div>
+
+            <div className="chart-container">
+                <Line data={data} options={options} />
+            </div>
         </div>
+        
     );
 }

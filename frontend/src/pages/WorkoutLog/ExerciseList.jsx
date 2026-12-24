@@ -3,14 +3,14 @@
 // Header: Buttons: Filter by muscle group, 
 
 import { useEffect, useState } from "react";
-import { getExercises } from "../api/exercise";
-import { getMuscleGroups } from "../api/muscleGroup";
-import Modal from "./Modal";
+import { getExercises } from "../../api/exercise";
+import { getMuscleGroups } from "../../api/muscleGroup";
+import Modal from "../../components/Modal";
 import ExerciseForm from "./ExerciseForm";
 
 import "./ExerciseList.css";
 
-import { EQUIPMENT_OPTIONS } from "../constants/equipment";
+import { EQUIPMENT_OPTIONS } from "../../constants/equipment";
 
 // Body: Scrollable list of valid exercises based on the filter
 export default function ExerciseList({ onSubmit, initialExercise = null }) {

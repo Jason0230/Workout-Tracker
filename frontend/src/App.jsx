@@ -1,10 +1,10 @@
 import { Routes, Route } from "react-router-dom";
-import WorkoutLog from "./components/WorkoutLog";
-import Login from "./pages/Login";
-import Register from "./pages/Register"
+import WorkoutLog from "./pages/WorkoutLog/WorkoutLog";
+import Login from "./pages/AuthPage/Login";
+import Register from "./pages/AuthPage/Register"
 import ProtectedRoute from "./components/ProtectedRoute";
-import PublicRoute from "./components/PublicRoute";import Layout from "./pages/Layout";
-import ProgressionCharts from "./components/ProgressionCharts";
+import PublicRoute from "./components/PublicRoute";import Layout from "./pages/Layout/Layout";
+import ProgressionCharts from "./pages/ProgressionChart/ProgressionCharts";
 ;
 
 

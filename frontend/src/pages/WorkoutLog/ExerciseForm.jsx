@@ -1,10 +1,10 @@
 
 import { useState, useEffect } from "react";
-import { getMuscleGroups } from "../api/muscleGroup";
-import { createExercise, updateExercise } from "../api/exercise";
+import { getMuscleGroups } from "../../api/muscleGroup";
+import { createExercise, updateExercise } from "../../api/exercise";
 
 import "./ExerciseForm.css";
-import { EQUIPMENT_OPTIONS } from "../constants/equipment";
+import { EQUIPMENT_OPTIONS } from "../../constants/equipment";
 
 // Form for creating/editing an Exercise 
 // initialExercise is for Editing
