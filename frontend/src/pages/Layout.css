@@ -10,7 +10,8 @@
 
     min-width: max(200px, 20vw);
     width: max(200px, 20vw);
-    min-height: 100dvh;
+    min-height: 100vh;
+    height: 100vh;
     background-color: var(--bg-input);
 
     display: flex;
@@ -22,6 +23,7 @@
 
 .content {
     flex-grow: 1;
+    overflow-y: auto;
 }
 
 .active {
@@ -103,6 +105,7 @@
         z-index: 10;
         width: 50px;
         height: 50px;
+        opacity: .5;
 
         background: var(--bg-card);
         border: 1px solid var(--border-default);

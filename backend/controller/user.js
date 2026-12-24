@@ -369,36 +369,75 @@ const demoUserLogin = asyncHandler(async (req, res) => {
     });
 
     if (exercises.length >= 2) {
-        await prisma.workout.create( {
-            data: {
-                userId: demoUser.id,
-                date: new Date(Date.now()),
-                workoutExercises: {
-                    create: [
-                        {
-                            exerciseId: exercises[0].id,
-                            sets: {
-                                create: [
-                                    { reps: 8, weight: 135, weight_unit: "lb", order: 1 },
-                                    { reps: 8, weight: 155, weight_unit: "lb", order: 2 },
-                                    { reps: 6, weight: 175, weight_unit: "lb", order: 3 },
-                                ]
-                            }
-                        },
-                        {
-                            exerciseId: exercises[1].id,
-                            sets: {
-                                create: [
-                                    { reps: 10, weight: 95, weight_unit: "lb", order: 1 },
-                                    { reps: 10, weight: 105, weight_unit: "lb", order: 2 },
-                                ]
-                            }
-                        }
-                    ]
-                }
-            }
+        const daysAgo = (n) => new Date(Date.now() - n * 24 * 60 * 60 * 1000);
+        const scheduleDaysAgo = [54, 50, 46, 41, 37, 33, 28, 24, 20, 15, 11, 8, 5, 2, 0];
 
-        } );
+        await Promise.all(
+            scheduleDaysAgo.map((days, index) => {
+                const weightBump = Math.floor(index / 2) * 5;
+                const isRecent = index >= 8;
+
+                const workoutExercises = [
+                    {
+                        exerciseId: exercises[0].id,
+                        sets: {
+                            create: [
+                                { reps: 8, weight: 135 + weightBump, weight_unit: "lb", order: 1 },
+                                { reps: 8, weight: 155 + weightBump, weight_unit: "lb", order: 2 },
+                                { reps: 6, weight: 175 + weightBump, weight_unit: "lb", order: 3 },
+                                ...(isRecent
+                                    ? [{ reps: 6, weight: 175 + weightBump, weight_unit: "lb", order: 4 }]
+                                    : []),
+                            ],
+                        },
+                    },
+                    {
+                        exerciseId: exercises[1].id,
+                        sets: {
+                            create: [
+                                { reps: 10, weight: 95 + weightBump, weight_unit: "lb", order: 1 },
+                                { reps: 10, weight: 105 + weightBump, weight_unit: "lb", order: 2 },
+                                ...(isRecent
+                                    ? [{ reps: 8, weight: 115 + weightBump, weight_unit: "lb", order: 3 }]
+                                    : []),
+                            ],
+                        },
+                    },
+                ];
+
+                if (exercises[2] && index % 2 === 0) {
+                    workoutExercises.push({
+                        exerciseId: exercises[2].id,
+                        sets: {
+                            create: [
+                                { reps: 10, weight: 115 + weightBump, weight_unit: "lb", order: 1 },
+                                { reps: 8, weight: 135 + weightBump, weight_unit: "lb", order: 2 },
+                            ],
+                        },
+                    });
+                }
+
+                if (exercises[3] && index % 2 === 1) {
+                    workoutExercises.push({
+                        exerciseId: exercises[3].id,
+                        sets: {
+                            create: [
+                                { reps: 12, weight: 45 + Math.floor(index / 3) * 5, weight_unit: "lb", order: 1 },
+                                { reps: 10, weight: 50 + Math.floor(index / 3) * 5, weight_unit: "lb", order: 2 },
+                            ],
+                        },
+                    });
+                }
+
+                return prisma.workout.create({
+                    data: {
+                        userId: demoUser.id,
+                        date: daysAgo(days),
+                        workoutExercises: { create: workoutExercises },
+                    },
+                });
+            })
+        );
     }
 
 

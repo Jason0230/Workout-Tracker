@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register"
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";import Layout from "./pages/Layout";
+import ProgressionCharts from "./components/ProgressionCharts";
 ;
 
 
@@ -37,7 +38,7 @@ export default function App() {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <p>Work in Progress ^_^</p>
+                            <ProgressionCharts/>
                         </Layout>
                     </ProtectedRoute>
                 }

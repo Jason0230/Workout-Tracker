@@ -5,7 +5,15 @@ const { prisma } = require("../config/dbConnection");
 const workoutInclude = {
     workoutExercises: {
         include: {
-            exercise: true,
+            exercise: {
+                include: {
+                    muscleGroups: {
+                        include: {
+                            muscleGroup: true
+                        },
+                    }
+                }
+            },
             sets: true,
         },
     },

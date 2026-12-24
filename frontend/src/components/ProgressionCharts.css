@@ -1,0 +1,88 @@
+.progression-header {
+    font-size: 30px;
+    text-align: center;
+}
+
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.chart-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-header p {
+    text-align: center;
+    font-size: 32px;
+}
+
+.chart-dropdowns {
+    display: flex;
+    flex-direction: row;
+    padding-right: 5%;
+    padding-left: 5%;
+    gap: 20px;
+}
+
+.chart-dropdowns select {
+
+    min-width: 100px;
+}
+
+.chart-content-header {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    gap: 5px;
+
+}
+
+.chart-content-header button {
+    width: 30px;
+    height: 30px;
+    min-width: 0;
+    min-height: 0;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.chart-content-header p {
+    flex-grow: 1;
+    text-align: center;
+    margin-left: 55px;
+    font-size: 24px;
+}
+
+.chart-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .chart-dropdowns {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chart-dropdowns .main {
+        flex-grow: 1;
+
+    }
+
+    .chart-dropdowns .range, .chart-dropdowns .units {
+        flex: shrink;
+        min-width: 55px;
+    }
+
+    .chart-dropdowns .range {
+        min-width: 95px;
+    }
+}
