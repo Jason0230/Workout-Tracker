@@ -66,7 +66,7 @@ export default function ProgressionCharts() {
 
             let converted = weight;
                 if (weight > 0 && fromUnit !== toUnit) {
-                converted = fromUnit === "kg" ? weight * KG_TO_LB : weight / KG_TO_LB;
+                converted = Math.round((fromUnit === "kg" ? weight * KG_TO_LB : weight / KG_TO_LB) * 10) / 10;
             }
             return {
                 ...set,
@@ -197,8 +197,8 @@ export default function ProgressionCharts() {
 
             <div className="progression-header">
                 <p>Progression Charts</p>
-                <hr />
             </div>
+            <hr />
 
             <div className="progression-content">
 
@@ -230,7 +230,7 @@ export default function ProgressionCharts() {
                         
                         <div className="chart-content-header">
                             <p>{activeMuscle} Volume over {volumeRange} days</p>
-                            <InfoButton className="info-button" align="right-bottom" mobile_align="left-bottom">
+                            <InfoButton className="info-button" align="left-bottom" mobile_align="left-bottom">
                                 <p>{"Volume = Reps x Weight \n\nIf Muscle is not Primary:\nVolume = 0.5 x Reps x Weight"}</p>
                             </InfoButton>
                         </div>
@@ -274,7 +274,7 @@ export default function ProgressionCharts() {
 
                         <div className="chart-content-header">
                             <p>{activeExercise} Estimated One Rep Max</p>
-                            <InfoButton className="info-button" align="right-bottom" mobile_align="left-bottom">
+                            <InfoButton className="info-button" align="left-bottom" mobile_align="left-bottom">
                                 <p>{"Uses Epley Formula:\nEst 1RM = Weight * (1 + Reps/30)"}</p>
                             </InfoButton>
                         </div>

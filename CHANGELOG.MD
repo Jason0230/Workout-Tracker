@@ -6,9 +6,18 @@
 
 ### TODO Future, Ordered by Priority
 - [ ] A way to edit custom exercises
-- [ ] Add workout history charts (volumne)
 - [ ] Estimate Muscle Fatigue
 - [ ] AI, describe workout
+
+## [v2.0.0] - 2026-12-24 - Progression Charts
+### Added
+- **Added the Progression Charts Page,** accessible from the sidebar
+- **Added Volume Chart**, Shows the volume of a muscle group from a time range of a Week or Month
+- **Added Estimated One Rep Max Chart**, Shows the progression of your estimated one rep max of a certain exercise throughout the Week or Month
+- Charts currently only have time range of 7 days or 30 days
+
+### Changed
+- **More Seeded Workouts for Demo Users**, to allow visualization of charts, spans ~2 months.
 
 ## [v1.1.4] - 2026-12-22 - Side Bar and Color Palette Changes
 - Added a side bar with navigation to different future features

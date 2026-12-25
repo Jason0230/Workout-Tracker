@@ -12,6 +12,14 @@
     height: 350px;      /* Explicit height for maintainAspectRatio: false */
 }
 
+.chart-container,
+.chart-container canvas {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;          /* Disables iOS long-press menu */
+    -webkit-tap-highlight-color: transparent; /* Removes the blue/gray tap flash */
+}
+
 .tooltip-date {
     color: #94a3b8;
     font-size: 12px;

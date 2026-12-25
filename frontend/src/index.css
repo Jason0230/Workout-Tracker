@@ -121,3 +121,10 @@ a:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
+
+hr {
+    border: none;
+    border-top: 4px solid var(--border-default);
+    margin: 8px 0;
+    width: 100%;
+}

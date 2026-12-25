@@ -3,7 +3,7 @@ import { Chart as ChartJS, Legend, Title, CategoryScale } from "chart.js/auto";
 ChartJS.register(Legend, Title, CategoryScale);
 import { Line } from "react-chartjs-2";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import "./Chart.css";
 
 const getCssVar = (name) =>
@@ -47,7 +47,7 @@ export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}
         const el = tooltipRef.current;
         if (!el) return;
 
-        if (tooltip.opacity === 0 || !tooltip.dataPoints?.length === 0) {
+        if (tooltip.opacity === 0 || !tooltip.dataPoints?.length) {
             el.innerHTML = `<span class="tooltip-placeholder">Hover over chart for details</span>`;
             return;
         }
@@ -137,7 +137,7 @@ export default function OneRepMaxChart({ chartData, exercise, days, unit = "lb"}
                 <span className="tooltip-placeholder">Hover over chart for details</span>
             </div>
 
-            <div className="chart-container">
+            <div className="chart-container"> 
                 <Line data={data} options={options} />
             </div>
         </div>

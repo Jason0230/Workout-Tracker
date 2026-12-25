@@ -32,7 +32,7 @@ export default function Layout( {children} ) {
                 <hr class="divider"></hr>
 
                 <NavLink to="/workout-log">Workout Log</NavLink>
-                <NavLink to="/history">History</NavLink>
+                <NavLink to="/charts">Progression Charts</NavLink>
                 <NavLink to="/fatigue">Fatigue</NavLink>
                 <NavLink to="/custom-exercises">Manage Custom Exercises</NavLink>
 

@@ -34,7 +34,7 @@ export default function App() {
             />
 
             <Route
-                path="/history"
+                path="/charts"
                 element={
                     <ProtectedRoute>
                         <Layout>

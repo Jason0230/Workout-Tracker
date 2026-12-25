@@ -22,12 +22,17 @@
     position: relative;
 }
 
+.info-button > svg {
+    color: var(--accent-bg);
+}
+
 .info-content {
     position: absolute;
     white-space: pre;
     background-color: var(--bg-app);
+    color: var(--accent-bg);
 
-    border: 2px var(--border-focus) solid;
+    border: 1px var(--accent-hover) solid;
     border-radius: 10px;
     box-shadow: 0 4px 12px var(--focus-ring);
 
